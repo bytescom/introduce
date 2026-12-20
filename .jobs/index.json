@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "project": "framepulse",
+  "current_phase": "Brand renamed to introduce; Crystal Pearl & Obsidian Liquid Glass UI and centralized native store/ verified",
+  "last_updated": "2026-12-18T17:59:00+05:30",
+  "last_step_no": 151,
+  "last_session_no": 54,
+  "next_steps": [
+    "Review /motion and a new project's generation at /projects/<id> in the light and dark themes and at phone width.",
+    "Re-check the Model menu inside the Settings dialog, the Plan panel, Cancel generation and the hand-off to the preview in the browser.",
+    "Map the model list in features/create/data/models.js and the plan locks in features/create/data/options.js to the backend model catalogue and account plan.",
+    "Connect the studio to the backend: replace the sample bundles and the timed pipeline with the project, SSE and bundle contracts.",
+    "Build sign-in and sign-up, then replace the redirects in app/login and app/signup.",
+    "Brands, MCP and Billing are empty-state pages; build them when their contracts are ready."
+  ],
+  "days": [
+    {
+      "date": "2026-11-29",
+      "file": "logs/2026-11-29.json",
+      "sessions_count": 5,
+      "step_range": [
+        1,
+        27
+      ],
+      "summary": "Session 1: Phase 1 foundation; Session 2: Phase 1 full audit + Phase 2 HyperFrames engine; Session 3: Phase 3 multi-provider AI & LangGraph brain; Session 4: Phase 4 Motionflare-inspired Next.js UI, Alive SSE stage & <hyperframes-player>; Session 5: Phase 5 30-video performance/COGS benchmark & pricing matrix."
+    },
+    {
+      "date": "2026-12-02",
+      "file": "logs/2026-12-02.json",
+      "sessions_count": 8,
+      "step_range": [
+        28,
+        83
+      ],
+      "summary": "Reviewed the repository, reset the frontend to JavaScript and Tailwind, and rebuilt and expanded the FramePulse landing page. Refined the landing background, visual hierarchy, palette, and card navigation after review. Compared the live first fold with the supplied reference and refined the composer and gallery proportions. Refined the FAQ using the supplied close-up and verified accordion behavior."
+    },
+    {
+      "date": "2026-12-11",
+      "file": "logs/2026-12-11.json",
+      "sessions_count": 1,
+      "step_range": [
+        84,
+        93
+      ],
+      "summary": "Session 1: Studied the live Motionflare landing page in the in-app browser, scaffolded Next.js 16 + Tailwind v4 (JavaScript) in the workspace, rebuilt every section as components with local images and fonts, and matched the reference's layout metrics at 1440px and 390px. Production build passes."
+    },
+    {
+      "date": "2026-12-12",
+      "file": "logs/2026-12-12.json",
+      "sessions_count": 18,
+      "step_range": [
+        94,
+        121
+      ],
+      "summary": "Restored landing components, navigation, responsive menus and the video gallery. Verified the frontend without backend integration. Adapted the floating navigation, showcase badge and two-line hero to Motionflare. Kept the existing CTA and lower sections. Replaced the hero CTA and supporting copy with a local Website and Product composer, image picker, settings, model selector and brief review. Attached the source switcher to the composer border and moved input guidance into placeholders. Added the supplied video.mp4 as a muted looping hero background with theme overlays and a reduced-motion fallback. Cropped the hero background responsively to hide the sparkle while preserving the original video. Optimized the hero to a 5.29 MB silent 18-second loop, blended the original cut, managed playback with visibility and reduced competing showcase playback. Adjusted hero spacing, moved the showcase down and compacted the composer on tablets and phones. Removed Affiliate and Changelog from header menus and moved Pricing after Showcase. Removed post-showcase sections from the homepage, cropped the supplied wordmark at the midline and preserved header detail access and cookie settings. Restored the footer above the cropped wordmark and unified landing typography in Plus Jakarta Sans. Matched the light palette to the supplied reference with gray texture, white panels, charcoal text and orange accents. Left the preview on Light. Restored full-color hero video in Light and matched the Dark overlay and text contrast. Removed Compare, trimmed Product to six homepage links and added a solo founder credit linking to @justpankajk on X. Combined copyright and linked founder handle into one line. Changed the cropped footer wordmark to brand orange in light mode only. Matched the light footer wordmark to the navbar logo lettering (#46535e). Built the dashboard preview: project list, a studio that animates generation into a preview, login and signup redirects, and a landing composer that starts a project."
+    },
+    {
+      "date": "2026-12-13",
+      "file": "logs/2026-12-13.json",
+      "sessions_count": 1,
+      "step_range": [
+        122,
+        130
+      ],
+      "summary": "Session 33: Built the Motion create page at /motion (plan pill, Website and Prompt composer, two-column Settings dialog with Pro locks and an Upgrade prompt, grouped Model menu, folded Examples wall). Rebuilt the studio's generation phase: History as a timeline with a task card and rail, a stage card with its own body per stage, and a We're on it dialog for new projects. Production build passes. Checked in the dark theme only; light theme, phone width and the hand-off to the preview are not checked."
+    },
+    {
+      "date": "2026-12-18",
+      "file": "logs/2026-12-18.json",
+      "sessions_count": 21,
+      "step_range": [
+        131,
+        151
+      ],
+      "summary": "Session 34: Removed the outer padding and rounded frame gap on .app-shell and .app-frame in frontend/app/globals.css. Session 35: Increased .app-stage border-radius to --radius-2xl and softened/compacted the sidebar active item in dashboard.module.css. Session 36: Removed sidebar header theme icon and added hover-to-expand on the collapsed logo in AppSidebar.jsx. Session 37: Standardized sidebar widths to 248px/64px and balanced spacing, icon sizes, and rail visibility. Session 38: Restyled the active sidebar nav item to an elevated floating card with right chevron indicator. Session 39: Tightened .app-stage border-radius to var(--radius-xl) (0.75rem / 12px) for a squarish crisp main container. Session 40: Aligned /motion composer with landing hero Website/Product box styling and removed ModelMenu dual box. Session 41: Switched /projects grid to responsive 1/2/3/4 columns (3 per row on desktop). Session 42: Upgraded the whole site to a native CSS + SVG Optical Refraction Liquid Glass design system in Light & Dark modes. Session 43: Made .app-stage full edge-to-edge on small viewports (< 64rem) while keeping the rounded card frame on desktop (>= 64rem). Session 44: Removed top-right and bottom-right rounded corners on the mobile sidebar drawer in dashboard.module.css. Session 45: Fixed Account menu z-index/placement, replaced New Project Duration native select with Liquid Glass AnchoredMenu, and matched Manage button sizing to the All/Motion/Film bar. Session 46: Removed desktop sidebar background/vertical divider seam, fixed AnchoredMenu container clamping, raised .selectMenu z-index, and fixed Settings Duration slider bounds. Session 47: Eliminated sidebar open/close lag by removing redundant full-viewport backdrop-filter/fixed-attachment repaints, adding layout/style containment and nowrap, and tuning sidebar transitions to 200-220ms. Session 48: Removed CPU-bound SVG refraction backdrop-filter and nested/redundant backdrop-filter passes across cards, inputs, buttons, and studio panels while retaining GPU-composited Liquid Glass on floating overlays. Session 49: Removed bluish tints from Light & Dark Liquid Glass palettes and replaced the opaque dark footer wordmark with a ~68% visible transparent Liquid Glass SVG wordmark. Session 50: Reverted Step 146 palette colors back to Step 145 Crystal Pearl / Obsidian Liquid Crystal while keeping the ~68% SVG footer wordmark, and added 92% frosted --lg-popover backgrounds across all open menus and modals. Session 51: Split all multi-layer background: <gradient>, <color> CSS shorthands into explicit background-color + background-image and raised --lg-popover opacity to 0.94 so menus, modals, and glass surfaces render cleanly. Session 52: Moved shared dashboard layout from features/dashboard/ into components/layout/ and updated all imports and FRONTEND_ARCHITECTURE.md. Session 53: Created centralized frontend/store/ using React useReducer, useState, and lightweight Context (ProjectsStore + UIStore composed via StoreProvider) and removed ProjectsContext.jsx. Session 54: Renamed all user-facing brand references, metadata, watermarks, and footer wordmark SVG to introduce. Production build passes."
+    }
+  ]
+}

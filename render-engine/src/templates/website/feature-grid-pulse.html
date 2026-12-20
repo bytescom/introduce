@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{brandName}} — Feature Grid Pulse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{bgColor}}; color: #f4f6fb; font-family: system-ui, sans-serif; }
+    .stage { width: 1920px; height: 1080px; padding: 90px 110px; display: flex; flex-direction: column; justify-content: center; }
+    .headline { font-size: 68px; font-weight: 800; margin-bottom: 16px; }
+    .subhead { font-size: 28px; color: #94a3b8; margin-bottom: 52px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .card { border-radius: 22px; border: 1px solid #ffffff1c; background: #121726; padding: 40px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; }
+    .num { font-size: 22px; font-weight: 700; color: {{accentColor}}; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="{{duration}}" class="stage">
+    <h1 id="hf-headline" data-hf-id="hf-headline" data-slot="headline" class="headline">{{headline}}</h1>
+    <p id="hf-subhead" data-hf-id="hf-subhead" data-slot="subhead" class="subhead">{{subhead}}</p>
+    <div class="grid">
+      <div id="hf-c1" data-hf-id="hf-c1" class="card">
+        <span class="num">01 · {{brandName}}</span>
+        <div>
+          <div style="font-size: 34px; font-weight: 700; margin-bottom: 12px;">{{featureTitle}}</div>
+          <div style="font-size: 22px; color: #94a3b8;">{{featureBody}}</div>
+        </div>
+      </div>
+      <div id="hf-c2" data-hf-id="hf-c2" class="card">
+        <span class="num">02 · SPEED</span>
+        <div>
+          <div style="font-size: 34px; font-weight: 700; margin-bottom: 12px;">Deterministic</div>
+          <div style="font-size: 22px; color: #94a3b8;">Frame-locked transitions built for {{domain}}.</div>
+        </div>
+      </div>
+      <div id="hf-c3" data-hf-id="hf-c3" class="card">
+        <span class="num">03 · LAUNCH</span>
+        <div>
+          <div style="font-size: 34px; font-weight: 700; margin-bottom: 12px;">{{ctaText}}</div>
+          <div style="font-size: 22px; color: #94a3b8;">Ready to publish across social &amp; product launches.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#hf-headline", { opacity: 0, y: 30, duration: 0.55 }, 0)
+      .from("#hf-subhead", { opacity: 0, y: 20, duration: 0.45 }, 0.2)
+      .from(["#hf-c1", "#hf-c2", "#hf-c3"], { opacity: 0, y: 50, stagger: 0.22, duration: 0.65, ease: "power3.out" }, 0.4);
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{brandName}} — Product Turntable</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{bgColor}}; color: #f8fafc; font-family: system-ui, sans-serif; }
+    .stage { width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: space-between; padding: 90px 130px; background: radial-gradient(circle at 70% 50%, {{accentColor}}38, {{bgColor}} 65%); }
+    .copy { max-width: 780px; }
+    .eyebrow { font-size: 22px; font-weight: 700; color: {{accentColor}}; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 20px; }
+    .headline { font-size: 76px; font-weight: 800; line-height: 1.05; margin-bottom: 24px; }
+    .subhead { font-size: 28px; color: #94a3b8; margin-bottom: 38px; }
+    .cta { display: inline-block; padding: 18px 40px; border-radius: 14px; background: {{accentColor}}; color: #fff; font-size: 24px; font-weight: 700; }
+    .pedestal-wrap { position: relative; width: 680px; height: 680px; display: flex; align-items: center; justify-content: center; }
+    .ring { position: absolute; width: 580px; height: 580px; border-radius: 50%; border: 2px dashed {{accentColor}}66; }
+    .product-box { width: 420px; height: 420px; border-radius: 36px; border: 1px solid #ffffff26; background: linear-gradient(145deg, #1f273d, #0f1422); box-shadow: 0 40px 90px rgba(0,0,0,0.65); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="{{duration}}" class="stage">
+    <div class="copy">
+      <div id="hf-brand" data-hf-id="hf-brand" data-slot="brandName" class="eyebrow">{{brandName}}</div>
+      <h1 id="hf-headline" data-hf-id="hf-headline" data-slot="headline" class="headline">{{headline}}</h1>
+      <p id="hf-subhead" data-hf-id="hf-subhead" data-slot="subhead" class="subhead">{{subhead}}</p>
+      <span id="hf-cta" data-hf-id="hf-cta" data-slot="ctaText" class="cta">{{ctaText}}</span>
+    </div>
+    <div class="pedestal-wrap">
+      <div id="hf-ring" data-hf-id="hf-ring" class="ring"></div>
+      <div id="hf-product" data-hf-id="hf-product" class="product-box">
+        <div style="font-size: 36px; font-weight: 800; margin-bottom: 12px;">{{featureTitle}}</div>
+        <div style="font-size: 22px; color: #94a3b8;">{{featureBody}}</div>
+      </div>
+    </div>
+  </div>
+  <script src="./gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#hf-brand", { opacity: 0, y: -20, duration: 0.4 }, 0)
+      .from("#hf-headline", { opacity: 0, y: 36, duration: 0.65 }, 0.15)
+      .from("#hf-subhead", { opacity: 0, y: 20, duration: 0.5 }, 0.35)
+      .from("#hf-product", { opacity: 0, scale: 0.85, rotation: -6, duration: 0.85, ease: "power3.out" }, 0.25)
+      .to("#hf-ring", { rotation: 360, duration: 3, ease: "none" }, 0)
+      .from("#hf-cta", { opacity: 0, y: 20, duration: 0.45 }, 0.75);
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{brandName}} — Orbit Card</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{bgColor}}; color: #f8fafc; font-family: system-ui, sans-serif; }
+    .stage { position: relative; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
+    .center-card { width: 820px; border-radius: 32px; border: 1px solid {{accentColor}}66; background: #121828; padding: 64px; text-align: center; box-shadow: 0 36px 100px rgba(0,0,0,0.6); }
+    .pill { position: absolute; padding: 16px 28px; border-radius: 999px; border: 1px solid #ffffff22; background: #192136; font-size: 22px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="{{duration}}" class="stage">
+    <div id="hf-p1" data-hf-id="hf-p1" class="pill" style="top: 150px; left: 260px;">{{featureTitle}}</div>
+    <div id="hf-p2" data-hf-id="hf-p2" class="pill" style="bottom: 160px; right: 260px;">{{ctaText}}</div>
+    <div id="hf-card" data-hf-id="hf-card" class="center-card">
+      <div id="hf-brand" data-hf-id="hf-brand" data-slot="brandName" style="font-size: 22px; font-weight: 700; color: {{accentColor}}; margin-bottom: 18px;">{{brandName}}</div>
+      <h1 id="hf-headline" data-hf-id="hf-headline" data-slot="headline" style="font-size: 68px; font-weight: 800; line-height: 1.06; margin-bottom: 18px;">{{headline}}</h1>
+      <p id="hf-subhead" data-hf-id="hf-subhead" data-slot="subhead" style="font-size: 26px; color: #94a3b8;">{{subhead}}</p>
+    </div>
+  </div>
+  <script src="./gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#hf-card", { opacity: 0, scale: 0.9, duration: 0.7, ease: "power3.out" }, 0)
+      .from("#hf-p1", { opacity: 0, x: -60, y: -40, duration: 0.6 }, 0.35)
+      .from("#hf-p2", { opacity: 0, x: 60, y: 40, duration: 0.6 }, 0.5)
+      .to("#hf-p1", { y: 18, duration: 1.5, ease: "sine.inOut" }, 0.95)
+      .to("#hf-p2", { y: -18, duration: 1.5, ease: "sine.inOut" }, 0.95);
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

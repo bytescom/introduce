@@ -1,0 +1,1207 @@
+/* Motion page: the composer, its model menu and Settings dialog, and the examples. */
+
+/* ------------------------------------------------------------------ */
+/* Plan pill and source chips                                         */
+/* ------------------------------------------------------------------ */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 2rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background-color: var(--lg-surface);
+  background-image: var(--lg-sheen);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pillDivider {
+  width: 1px;
+  height: 1rem;
+  background: var(--color-edge);
+}
+
+.pillUpgrade {
+  color: var(--color-brand);
+  transition: opacity var(--duration-quick) var(--ease-fluid);
+}
+
+.pill:hover .pillUpgrade {
+  opacity: 0.8;
+}
+
+.composerWrap {
+  width: 100%;
+  padding-top: 24px;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  position: relative;
+  margin: -24px auto 0;
+  padding: 4px;
+  border: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background-color: var(--lg-surface-strong);
+  background-image: var(--lg-sheen);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+}
+
+:global(html:not(.dark)) .chips {
+  border-color: #e8e8e8;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 36px;
+  min-width: 108px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    color var(--duration-quick) var(--ease-fluid);
+}
+
+.chip:hover {
+  color: var(--color-primary);
+}
+
+.chip[aria-pressed="false"]:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 550;
+}
+
+.chip:focus-visible,
+.tool:focus-visible,
+.pill:focus-visible,
+.fold:focus-visible,
+.option:focus-visible,
+.preset:focus-visible,
+.segment:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Composer                                                           */
+/* ------------------------------------------------------------------ */
+
+.box {
+  container-type: inline-size;
+  border: 1px solid var(--lg-border);
+  border-radius: 24px;
+  background-color: var(--lg-surface-strong);
+  background-image: var(--lg-sheen);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+  transition: border-color var(--duration-quick) var(--ease-fluid);
+}
+
+/* A field being written in highlights the box edge cleanly. */
+.box:focus-within {
+  border-color: color-mix(in srgb, var(--color-brand) 60%, var(--lg-border));
+}
+
+:global(html:not(.dark)) .box {
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+}
+
+:global(html:not(.dark)) .box:focus-within {
+  border-color: color-mix(in srgb, var(--color-brand) 55%, var(--lg-border));
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 65px;
+  padding: 1rem 1.3rem;
+  color: var(--color-muted);
+  cursor: text;
+}
+
+.field svg {
+  flex-shrink: 0;
+}
+
+.field:has(textarea) svg {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.fieldInput,
+.fieldArea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 1rem;
+  line-height: 1.45;
+  outline: none;
+}
+
+.fieldArea {
+  display: block;
+  max-height: 13rem;
+  resize: vertical;
+}
+
+.fieldInput::placeholder,
+.fieldArea::placeholder {
+  color: var(--color-primary);
+  opacity: 0.58;
+}
+
+/* The character count of a brief sits under its field, inside the same box. */
+.counter {
+  margin-top: -0.45rem;
+  padding: 0 1.25rem 0.55rem 3.3rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.counter[data-short="true"] {
+  color: var(--color-status-rendering);
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 1.25rem 0.75rem;
+}
+
+.thumb {
+  position: relative;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.625rem;
+  object-fit: cover;
+}
+
+.thumb button {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: pointer;
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+:global(html:not(.dark)) .toolbar {
+  border-top-color: #e8e8e8;
+}
+
+.tool {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background: var(--lg-control);
+  box-shadow: var(--lg-specular);
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid),
+    opacity var(--duration-quick) var(--ease-fluid);
+}
+
+:global(html:not(.dark)) .tool {
+  border-color: var(--lg-border);
+}
+
+.tool:hover:not(:disabled) {
+  background: var(--lg-control-hover);
+}
+
+.tool:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tool[aria-expanded="true"] {
+  background: var(--lg-control-hover);
+}
+
+/* The round "+" is the same control without a label. */
+.toolIcon {
+  width: 36px;
+  padding: 0;
+}
+
+.toolNote {
+  color: var(--color-muted);
+  font-weight: 450;
+}
+
+.make {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background-color: var(--color-brand);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 55%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 24px -10px rgba(244, 109, 59, 0.55);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    filter var(--duration-quick) var(--ease-fluid),
+    opacity var(--duration-quick) var(--ease-fluid);
+}
+
+.make:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.make:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:global(html:not(.dark)) .make:disabled {
+  background: #ffdbc9;
+  color: #843817;
+  opacity: 1;
+}
+
+.make:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Phones: the labels go first, then the settings summary. */
+@container (width < 34rem) {
+  .toolLabel,
+  .toolModelLabel {
+    display: none;
+  }
+  .tool {
+    gap: 0;
+    padding: 0 0.7rem;
+  }
+  .toolIcon {
+    padding: 0;
+  }
+}
+
+@container (width < 23rem) {
+  .toolbar {
+    gap: 0.375rem;
+    padding: 0.625rem;
+  }
+  .toolNote {
+    display: none;
+  }
+  .make {
+    padding: 0 0.875rem;
+  }
+}
+
+.message {
+  margin-top: 0.75rem;
+  padding: 0 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.message[data-kind="error"] {
+  color: var(--color-status-danger);
+}
+
+.message[data-kind="notice"] {
+  color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Model menu                                                         */
+/* ------------------------------------------------------------------ */
+
+.modelMenu {
+  width: min(20rem, calc(100vw - 16px));
+  padding: 0.25rem;
+}
+
+/* Inside the Settings select, the list is the menu's own surface and drops its frame. */
+.modelMenu[data-compact="true"] {
+  width: auto;
+  padding: 0;
+}
+
+.option {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-instant) linear,
+    border-color var(--duration-instant) linear,
+    opacity var(--duration-quick) var(--ease-fluid);
+}
+
+.option:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+}
+
+.option[data-selected="true"] {
+  border-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+  box-shadow: 0 1px 2px #00000014;
+}
+
+.optionIcon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--color-primary);
+  opacity: 0.78;
+}
+
+.optionText {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.optionHead {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.optionName {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-primary);
+}
+
+.rate,
+.paid,
+.recommended {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.rate {
+  gap: 0.25rem;
+  height: 1.25rem;
+  padding: 0 0.4rem;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.paid,
+.recommended {
+  align-self: flex-start;
+  gap: 0.2rem;
+  margin-top: 0.3rem;
+  padding: 0.125rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+.paid {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+  color: var(--color-muted);
+}
+
+.recommended {
+  border: 1px solid color-mix(in srgb, var(--color-brand) 25%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  color: var(--color-brand);
+}
+
+.hint {
+  margin-top: 0.3rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.375;
+}
+
+.option[data-locked="true"] .optionIcon,
+.option[data-locked="true"] .optionName {
+  opacity: 0.55;
+}
+
+.fold {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.125rem 0;
+  padding: 0.375rem 0.25rem;
+  border-radius: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--duration-quick) var(--ease-fluid);
+}
+
+.fold:hover {
+  color: var(--color-primary);
+}
+
+.rule {
+  height: 1px;
+  flex: 1;
+  background: var(--color-edge);
+}
+
+.group + .group {
+  margin-top: 0.75rem;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.25rem 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.options {
+  display: grid;
+  gap: 0.375rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Settings dialog                                                    */
+/* ------------------------------------------------------------------ */
+
+.dialog {
+  width: min(94vw, 52rem);
+  border-radius: 1.75rem;
+}
+
+:global(.dark) .dialog {
+  border-color: var(--lg-border);
+  background-color: var(--lg-popover);
+  background-image:
+    radial-gradient(circle at 86% 4%, rgba(244, 109, 59, 0.14), transparent 36%),
+    var(--lg-sheen);
+}
+
+.dialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 0 1.75rem;
+}
+
+.dialogTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.dialogBody {
+  display: grid;
+  gap: 1.75rem 2rem;
+  max-height: min(76dvh, 46rem);
+  padding: 1.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary) 18%, transparent) transparent;
+}
+
+@media (width >= 48rem) {
+  .dialogBody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The heading makes room for what follows it. */
+.sectionHead[data-spaced="true"] {
+  margin-bottom: 1.25rem;
+}
+
+.sectionText {
+  min-width: 0;
+  flex: 1;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sectionHint {
+  margin-top: 0.2rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.sectionAction {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.stack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.pro {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.2rem;
+  height: 1.25rem;
+  padding: 0 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--color-brand) 30%, transparent);
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  color: var(--color-brand);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* A select that opens a list of options. */
+.select {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.7rem 0 0.875rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 0.75rem;
+  background: var(--lg-control);
+  box-shadow: var(--lg-specular);
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid);
+}
+
+.select:hover,
+.select[aria-expanded="true"] {
+  border-color: var(--lg-border);
+  background: var(--lg-control-hover);
+}
+
+.select[data-full="true"] {
+  display: flex;
+  width: 100%;
+}
+
+.selectLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selectHint {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-weight: 450;
+  text-overflow: ellipsis;
+}
+
+.selectChevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-muted);
+}
+
+.selectMenu {
+  z-index: 80;
+  min-width: 11rem;
+  padding: 0.375rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 1rem;
+  background-color: var(--lg-popover);
+  background-image: var(--lg-sheen);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary) 22%, transparent) transparent;
+}
+
+.selectOption {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.5rem;
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-instant) linear;
+}
+
+.selectOption:hover,
+.selectOption:focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
+.selectOption[aria-checked="true"] {
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  font-weight: 600;
+}
+
+.selectOptionIcon {
+  flex-shrink: 0;
+  color: var(--color-muted);
+}
+
+.selectOptionHint {
+  color: var(--color-muted);
+  font-weight: 450;
+}
+
+.selectOptionLock {
+  flex-shrink: 0;
+  margin-left: 0.25rem;
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+
+.selectOption .check {
+  margin-left: auto;
+  padding-left: 0.75rem;
+}
+
+/* Duration: a sentence, a slider and the longer presets. */
+.durationRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.durationValue {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.25rem;
+  margin: 0.5rem 0 0.1rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--color-edge);
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-position: 0 0;
+  background-size: var(--fill, 0%) 100%;
+  background-repeat: no-repeat;
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: -0.44rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 1px 3px #00000066,
+    0 0 0 1px #00000014;
+}
+
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-edge);
+}
+
+.range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.range::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #00000066;
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.range[data-fixed="true"] {
+  cursor: default;
+}
+
+.rangeEnds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.preset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 0.75rem;
+  background: var(--lg-control);
+  box-shadow: var(--lg-specular);
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid);
+}
+
+.preset:hover {
+  background: var(--lg-control-hover);
+}
+
+.preset[aria-pressed="true"] {
+  border-color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 12%, transparent);
+  color: var(--color-brand);
+}
+
+/* Two or more choices side by side, the chosen one filled. */
+.segments {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 0.875rem;
+  background: var(--lg-control);
+  box-shadow: var(--lg-specular);
+}
+
+.segment {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 2.625rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    color var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid);
+}
+
+.segment svg {
+  flex-shrink: 0;
+}
+
+.segment:hover {
+  color: var(--color-primary);
+}
+
+.segment[aria-checked="true"] {
+  border-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.drop {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--color-primary) 26%, transparent);
+  border-radius: 0.875rem;
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid);
+}
+
+.drop:hover,
+.drop[data-over="true"] {
+  border-color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 7%, transparent);
+}
+
+.dropHint {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.track {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 13%, transparent);
+  border-radius: 0.875rem;
+  font-size: 0.9375rem;
+}
+
+.trackName {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackButton {
+  flex-shrink: 0;
+  height: 1.875rem;
+  padding: 0 0.625rem;
+  border-radius: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    color var(--duration-quick) var(--ease-fluid);
+}
+
+.trackButton:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  color: var(--color-primary);
+}
+
+.rights {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.formError {
+  margin-top: 0.5rem;
+  color: var(--color-status-danger);
+  font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples                                                           */
+/* ------------------------------------------------------------------ */
+
+.wallHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wallRule {
+  height: 1px;
+  flex: 1;
+  background: color-mix(in srgb, var(--color-primary) 9%, transparent);
+}
+
+.wallLabel {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--color-muted) 75%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--duration-quick) var(--ease-fluid);
+}
+
+.wallLabel:hover {
+  color: var(--color-primary);
+}
+
+.wallLabel:focus-visible,
+.shuffle:focus-visible,
+.tile:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.wallLabel svg {
+  transition: transform var(--duration-quick) var(--ease-fluid);
+}
+
+.shuffle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: -0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    color var(--duration-quick) var(--ease-fluid);
+}
+
+.shuffle:hover {
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  color: var(--color-primary);
+}
+
+.wallGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+@media (width >= 40rem) {
+  .wallGrid {
+    grid-template-columns: 19fr 19fr 25fr;
+  }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  box-shadow: var(--shadow-glass-sm);
+  cursor: pointer;
+  transition:
+    translate 350ms var(--ease-fluid),
+    box-shadow 350ms var(--ease-fluid);
+}
+
+.tile:hover {
+  box-shadow: var(--shadow-glass);
+  translate: 0 -2px;
+}
+
+:global(.dark) .tile {
+  box-shadow:
+    var(--shadow-glass-sm),
+    inset 0 0 0 1px #ffffff1a;
+}
+
+/* Landscape examples stretch across both columns on phones, and stack in the last column on wider screens. */
+.tileWide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+@media (width >= 40rem) {
+  .tileWide {
+    grid-column: 3;
+  }
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tileLabel {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  max-width: calc(100% - 1rem);
+  overflow: hidden;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: #0009;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "project": "framepulse",
+  "scope": "test/",
+  "note": "Workspace-local log. It continues the global step and session numbering of the repository-root .jobs/index.json (last_step_no 83, last_session_no 13 as of 2026-12-02), which could not be updated because it lies outside the permitted workspace.",
+  "current_phase": "Motionflare landing page rebuilt in test/ with Next.js + React + JavaScript + Tailwind CSS; verified against the reference at desktop and mobile widths",
+  "last_updated": "2026-12-11T23:59:30+05:30",
+  "last_step_no": 93,
+  "last_session_no": 14,
+  "next_steps": [
+    "Merge this log into the repository-root .jobs/ when access outside the workspace is allowed, so the serial numbering stays in one place.",
+    "Only the home page exists. Links to pricing, showcase, blog, changelog, login and signup currently land on a styled 404 page.",
+    "Videos stream from the public storage bucket the reference uses; download them into public/ if the page must run without that dependency."
+  ],
+  "days": [
+    {
+      "date": "2026-12-11",
+      "file": "logs/2026-12-11.json",
+      "sessions_count": 1,
+      "step_range": [84, 93],
+      "summary": "Session 1: Studied the live Motionflare landing page in the in-app browser, scaffolded Next.js 16 + Tailwind v4 (JavaScript) in the workspace, rebuilt every section as components with local images and fonts, and matched the reference's layout metrics at 1440px and 390px. Production build passes."
+    }
+  ]
+}

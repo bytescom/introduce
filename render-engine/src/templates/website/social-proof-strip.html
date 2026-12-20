@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{brandName}} — Social Proof Strip</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{bgColor}}; color: #f8fafc; font-family: system-ui, sans-serif; }
+    .stage { width: 1920px; height: 1080px; padding: 100px 130px; display: flex; flex-direction: column; justify-content: space-between; }
+    .quote { font-size: 62px; font-weight: 700; line-height: 1.18; max-width: 1500px; }
+    .strip { display: flex; gap: 28px; }
+    .stat { flex: 1; border-radius: 20px; border: 1px solid {{accentColor}}44; background: #121726; padding: 34px; }
+    .val { font-size: 56px; font-weight: 800; color: {{accentColor}}; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="{{duration}}" class="stage">
+    <div id="hf-brand" data-hf-id="hf-brand" data-slot="brandName" style="font-size: 24px; font-weight: 700; color: {{accentColor}};">{{brandName}} · {{domain}}</div>
+    <h1 id="hf-headline" data-hf-id="hf-headline" data-slot="headline" class="quote">“{{headline}}”</h1>
+    <div class="strip">
+      <div id="hf-s1" data-hf-id="hf-s1" class="stat"><div class="val">60 FPS</div><div style="font-size: 22px; color: #94a3b8; margin-top: 8px;">{{featureTitle}}</div></div>
+      <div id="hf-s2" data-hf-id="hf-s2" class="stat"><div class="val">1080p</div><div style="font-size: 22px; color: #94a3b8; margin-top: 8px;">{{subhead}}</div></div>
+      <div id="hf-s3" data-hf-id="hf-s3" class="stat"><div class="val">1-Click</div><div style="font-size: 22px; color: #94a3b8; margin-top: 8px;">{{ctaText}}</div></div>
+    </div>
+  </div>
+  <script src="./gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#hf-brand", { opacity: 0, x: -25, duration: 0.45 }, 0)
+      .from("#hf-headline", { opacity: 0, y: 36, duration: 0.7 }, 0.2)
+      .from(["#hf-s1", "#hf-s2", "#hf-s3"], { opacity: 0, y: 40, stagger: 0.2, duration: 0.55 }, 0.6);
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

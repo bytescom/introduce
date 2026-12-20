@@ -1,0 +1,1405 @@
+{
+  "date": "2026-12-02",
+  "sessions": [
+    {
+      "session_no": 1,
+      "global_session_no": 6,
+      "started_at": "2026-12-02T15:19:02+05:30",
+      "ended_at": "2026-12-02T15:22:40+05:30",
+      "phase": "Post-Phase 5 repository review",
+      "goal": "Understand the FramePulse codebase, trace the main product workflows, and verify the local checkout.",
+      "step_range": [
+        28,
+        41
+      ],
+      "steps": [
+        {
+          "scope": "repo",
+          "type": "review",
+          "title": "Map the local architecture and repository state",
+          "details": "Traced frontend routes and API/SSE clients, FastAPI domains, LangGraph routing and fallback logic, render-engine APIs and templates, local data and cloud integration boundaries. Git reports an uncommitted initial working tree.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "git log -3 --oneline returned an error.",
+              "root_cause": "The main branch has no commits yet.",
+              "resolution": "Reviewed the working tree directly."
+            },
+            {
+              "error": "A repository search failed PowerShell parsing.",
+              "root_cause": "The command used Bash brace expansion in a PowerShell argument.",
+              "resolution": "Passed the two feature directories as separate explicit arguments."
+            }
+          ],
+          "verification": {
+            "command": "git status --short",
+            "status": "passed"
+          },
+          "step_no": 28,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Check frontend TypeScript",
+          "details": "The frontend TypeScript check passed.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run typecheck",
+            "status": "passed"
+          },
+          "step_no": 29,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Attempt the frontend production build under the sandbox",
+          "details": "The sandboxed build failed while creating generated Next.js route types.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "EPERM creating frontend/.next/types/app/(dashboard).",
+              "root_cause": "The sandboxed process could not create the generated route type directory.",
+              "resolution": "The escalated retry built successfully."
+            }
+          ],
+          "verification": {
+            "command": "npm run build",
+            "status": "failed"
+          },
+          "step_no": 30,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Verify the frontend production build",
+          "details": "Next.js compiled and generated seven static pages, with the project detail route built for dynamic rendering.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run build",
+            "status": "passed"
+          },
+          "step_no": 31,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "render-engine",
+          "type": "review",
+          "title": "Compile the render engine",
+          "details": "The render engine compiled with TypeScript.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run build",
+            "status": "passed"
+          },
+          "step_no": 32,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "render-engine",
+          "type": "review",
+          "title": "Check the compiled template registry",
+          "details": "The compiled registry exposed 12 templates.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "node --input-type=module -e 'import { listTemplates } from \"./dist/templates/index.js\"; const templates = listTemplates(); if (templates.length !== 12) process.exitCode = 1; console.log(templates.length, \"registered templates\");'",
+            "status": "passed"
+          },
+          "step_no": 33,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "backend",
+          "type": "review",
+          "title": "Attempt pytest via uv",
+          "details": "The launcher failed before pytest could run.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "uv failed to query the interpreter (Windows error 5).",
+              "root_cause": "The sandbox rejected writes to uv's interpreter cache.",
+              "resolution": "Used the already-installed executables in backend/.venv directly."
+            }
+          ],
+          "verification": {
+            "command": "uv run --no-sync pytest -q",
+            "status": "failed"
+          },
+          "step_no": 34,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "backend",
+          "type": "review",
+          "title": "Attempt Ruff via uv",
+          "details": "The launcher failed before Ruff could run.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "uv failed to query the interpreter (Windows error 5).",
+              "root_cause": "The sandbox rejected writes to uv's interpreter cache.",
+              "resolution": "Used the already-installed executables in backend/.venv directly."
+            }
+          ],
+          "verification": {
+            "command": "uv run --no-sync ruff check src tests scripts",
+            "status": "failed"
+          },
+          "step_no": 35,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "backend",
+          "type": "review",
+          "title": "Verify backend lint directly",
+          "details": "Ruff passed for source, tests, and scripts.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": ".\\.venv\\Scripts\\ruff.exe check src tests scripts",
+            "status": "passed"
+          },
+          "step_no": 36,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "backend",
+          "type": "review",
+          "title": "Verify pytest collection",
+          "details": "Pytest collected 19 tests.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": ".\\.venv\\Scripts\\python.exe -m pytest --collect-only -q",
+            "status": "passed"
+          },
+          "step_no": 37,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "backend",
+          "type": "review",
+          "title": "Attempt sandboxed backend tests",
+          "details": "The initial direct run stalled during async setup and was interrupted.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Pytest stalled during the first async fixture.",
+              "root_cause": "The diagnostic traceback stopped at socket.accept in asyncio's Windows loopback socketpair initialization under the sandbox.",
+              "resolution": "Interrupted sandboxed pytest and retried outside the sandbox with an isolated pytest base temp directory."
+            }
+          ],
+          "verification": {
+            "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+            "status": "failed"
+          },
+          "step_no": 38,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "backend",
+          "type": "review",
+          "title": "Diagnose the sandboxed backend test stall",
+          "details": "The diagnostic retry identified the Windows event loop setup stall. The process was interrupted.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Pytest stalled during the first async fixture.",
+              "root_cause": "The diagnostic traceback stopped at socket.accept in asyncio's Windows loopback socketpair initialization under the sandbox.",
+              "resolution": "Interrupted sandboxed pytest and retried outside the sandbox with an isolated pytest base temp directory."
+            }
+          ],
+          "verification": {
+            "command": ".\\.venv\\Scripts\\python.exe -m pytest -vv -o faulthandler_timeout=15 --basetemp .pytest_cache/review-2026-12-02",
+            "status": "failed"
+          },
+          "step_no": 39,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "backend",
+          "type": "test",
+          "title": "Verify the full backend suite",
+          "details": "All 19 tests passed outside the sandbox in 53.89 seconds.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": ".\\.venv\\Scripts\\python.exe -m pytest -q --basetemp .pytest_cache/review-2026-12-02-retry",
+            "status": "passed"
+          },
+          "step_no": 40,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "chore",
+          "title": "Record and validate the review session",
+          "details": "Added the date log and advanced the index. Application source was reviewed without edits. The live 30-video benchmark and provider calls were outside this verification run.",
+          "files": {
+            "added": [
+              ".jobs/logs/2026-12-02.json"
+            ],
+            "modified": [
+              ".jobs/index.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$index = Get-Content -Raw -Encoding utf8 .jobs/index.json | ConvertFrom-Json; $day = Get-Content -Raw -Encoding utf8 .jobs/logs/2026-12-02.json | ConvertFrom-Json; $latest = $day.sessions[-1]; $expected = @(28..41); if (($latest.steps.step_no -join ',') -ne ($expected -join ',') -or $index.last_step_no -ne 41 -or $index.last_session_no -ne 6 -or $latest.global_session_no -ne 6 -or $index.days[-1].date -ne $day.date -or $index.days[-1].sessions_count -ne $day.sessions.Count -or ($index.days[-1].step_range -join ',') -ne ($latest.step_range -join ',')) { throw 'Job log index or step serial mismatch' }; Write-Output 'Verified session 6 and continuous steps 28-41'",
+            "status": "passed"
+          },
+          "step_no": 41,
+          "timestamp": "2026-12-02T15:22:40+05:30"
+        }
+      ],
+      "session_summary": "Reviewed frontend, backend, and render-engine architecture and local-to-cloud boundaries. Frontend typecheck and production build, renderer build and template registry check, Ruff, and all 19 backend tests passed.",
+      "next_steps": [
+        "Optional production deployment planning remains. Separate-service deployment requires replacing shared local paths and process-local job and event handling, and integrating authorization for project and admin routes."
+      ]
+    },
+    {
+      "session_no": 2,
+      "global_session_no": 7,
+      "started_at": "2026-12-02T16:00:49+05:30",
+      "ended_at": "2026-12-02T16:02:40+05:30",
+      "phase": "Landing redesign interrupted",
+      "goal": "Redesign the landing page with the supplied background, English copy, and original example cards.",
+      "step_range": [
+        42,
+        43
+      ],
+      "steps": [
+        {
+          "scope": "frontend",
+          "type": "asset",
+          "title": "Optimize the supplied landing background",
+          "details": "Created a 507,104-byte WebP derivative from the supplied PNG at 1693 × 1200.",
+          "files": {
+            "added": [
+              "frontend/public/framepulse-hero.webp"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "node -e 'const sharp = require(\"sharp\"); const source = \"public/devault-gradient-00d7ec69.png\"; const image = sharp(source); image.metadata().then(({ width, height }) => console.log({ width, height })); image.resize({ width: 1800, height: 1200, fit: \"inside\", withoutEnlargement: true }).webp({ quality: 86 }).toFile(\"public/framepulse-hero.webp\").then(({ size, width, height }) => console.log({ size, width, height })).catch(error => { console.error(error); process.exitCode = 1; });'",
+            "status": "passed"
+          },
+          "step_no": 42,
+          "timestamp": "2026-12-02T16:02:40+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Draft landing and showcase markup",
+          "details": "Updated the hero, marketing shell, cards, workflow, and studio prefill. The user interrupted before the stylesheet was written and replaced the objective with a frontend reset. Verified the draft and both images in the recovery copy, not as a runnable release.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/src/app/(marketing)/layout.tsx",
+              "frontend/src/app/(marketing)/page.tsx",
+              "frontend/src/components/ui/ComposerTabs.tsx",
+              "frontend/src/features/showcase/MarketingHeader.tsx",
+              "frontend/src/features/showcase/LandingHero.tsx",
+              "frontend/src/features/showcase/EditorialSections.tsx",
+              "frontend/src/features/showcase/SiteFooter.tsx",
+              "frontend/src/features/showcase/ShowcaseSection.tsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$root = 'storage/frontend-before-reset-2026-12-02'\n$files = @(\n  'public/devault-gradient-00d7ec69.png',\n  'public/framepulse-hero.webp',\n  'src/app/(marketing)/layout.tsx',\n  'src/features/showcase/LandingHero.tsx',\n  'src/features/showcase/ShowcaseSection.tsx'\n)\nforeach ($file in $files) { if (!(Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw \"Missing recovery file: $file\" } }\nif (Test-Path -LiteralPath (Join-Path $root 'src/app/(marketing)/landing.css')) { throw 'The interrupted styling work differs from the documented state.' }\nWrite-Output 'Confirmed the previous source, supplied image, WebP derivative, and interrupted markup are preserved.'\n",
+            "status": "passed"
+          },
+          "step_no": 43,
+          "timestamp": "2026-12-02T16:02:40+05:30"
+        }
+      ],
+      "session_summary": "The redesign implementation was interrupted and later archived with the old frontend.",
+      "next_steps": [
+        "The user replaced the landing task with a clean frontend reset."
+      ]
+    },
+    {
+      "session_no": 3,
+      "global_session_no": 8,
+      "started_at": "2026-12-02T16:06:59+05:30",
+      "ended_at": "2026-12-02T16:16:16+05:30",
+      "phase": "Frontend scaffold reset",
+      "goal": "Document the old frontend, clear its implementation, and install a clean Next.js JavaScript and Tailwind App Router scaffold.",
+      "step_range": [
+        44,
+        53
+      ],
+      "steps": [
+        {
+          "scope": "repo",
+          "type": "docs",
+          "title": "Inventory routes and define the JavaScript frontend architecture",
+          "details": "Wrote the route map, UI and state flows, backend contracts, target boundaries, and setup instructions before removing any frontend source.",
+          "files": {
+            "added": [
+              "FRONTEND_ARCHITECTURE.md"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "Get-Item -LiteralPath 'FRONTEND_ARCHITECTURE.md' | Select-Object Name,Length",
+            "status": "passed"
+          },
+          "step_no": 44,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "chore",
+          "title": "Clear the old frontend into an ignored recovery folder",
+          "details": "Stopped the identified old FramePulse Next.js processes and moved all frontend entries, including source, public files and generated caches, into storage/frontend-before-reset-2026-12-02. Verified the frontend directory was empty before scaffolding.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": [
+              "frontend/next-env.d.ts",
+              "frontend/next.config.ts",
+              "frontend/public/.gitkeep",
+              "frontend/public/devault-gradient-00d7ec69.png",
+              "frontend/public/framepulse-hero.webp",
+              "frontend/src/app/(dashboard)/costs/page.tsx",
+              "frontend/src/app/(dashboard)/create/page.tsx",
+              "frontend/src/app/(dashboard)/layout.tsx",
+              "frontend/src/app/(dashboard)/projects/[id]/page.tsx",
+              "frontend/src/app/(dashboard)/projects/page.tsx",
+              "frontend/src/app/(marketing)/layout.tsx",
+              "frontend/src/app/(marketing)/page.tsx",
+              "frontend/src/app/globals.css",
+              "frontend/src/app/layout.tsx",
+              "frontend/src/components/ui/BrandMark.tsx",
+              "frontend/src/components/ui/Button.tsx",
+              "frontend/src/components/ui/ComposerTabs.tsx",
+              "frontend/src/components/ui/DashboardShell.tsx",
+              "frontend/src/components/ui/ModelSelectorPopover.tsx",
+              "frontend/src/components/ui/ThemeToggle.tsx",
+              "frontend/src/components/ui/VideoSettingsDialog.tsx",
+              "frontend/src/config/brand.config.ts",
+              "frontend/src/features/auth/AuthBadge.tsx",
+              "frontend/src/features/product-video/ProductComposer.tsx",
+              "frontend/src/features/product-video/image-compress.worker.ts",
+              "frontend/src/features/product-video/useImageCompressor.ts",
+              "frontend/src/features/production-stage/ProductionStageShell.tsx",
+              "frontend/src/features/production-stage/ProductionStageView.tsx",
+              "frontend/src/features/showcase/CostsDashboard.tsx",
+              "frontend/src/features/showcase/EditorialSections.tsx",
+              "frontend/src/features/showcase/LandingHero.tsx",
+              "frontend/src/features/showcase/MarketingHeader.tsx",
+              "frontend/src/features/showcase/ProjectsGallery.tsx",
+              "frontend/src/features/showcase/ShowcaseSection.tsx",
+              "frontend/src/features/showcase/SiteFooter.tsx",
+              "frontend/src/features/video-player/HyperframesPlayerInner.tsx",
+              "frontend/src/features/video-player/PlayerErrorBoundary.tsx",
+              "frontend/src/features/video-player/ProjectStudioClient.tsx",
+              "frontend/src/features/video-player/QuickEditDrawer.tsx",
+              "frontend/src/features/video-player/VideoPlayerShell.tsx",
+              "frontend/src/features/website-video/WebsiteComposer.tsx",
+              "frontend/src/lib/api-client.ts",
+              "frontend/src/lib/sse-client.ts",
+              "frontend/src/lib/utils.ts",
+              "frontend/src/types/hyperframes.d.ts",
+              "frontend/tsconfig.json",
+              "frontend/.next/",
+              "frontend/node_modules/",
+              "frontend/tsconfig.tsbuildinfo"
+            ]
+          },
+          "errors_encountered": [
+            {
+              "error": "Move-Item failed because the frontend folder was in use.",
+              "root_cause": "The old project Next.js server was listening on port 3000 and held the frontend tree open.",
+              "resolution": "Identified and stopped only the old FramePulse server, then moved the verified frontend entries into the ignored recovery folder."
+            }
+          ],
+          "verification": {
+            "command": "git check-ignore storage/frontend-before-reset-2026-12-02/src/app/layout.tsx",
+            "status": "passed"
+          },
+          "step_no": 45,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Scaffold JavaScript App Router and Tailwind",
+          "details": "Created a thin marketing route and feature entry, JavaScript import alias, and the Tailwind PostCSS integration. Updated the frontend architecture rule in AGENTS.md to reflect the no-src request.",
+          "files": {
+            "added": [
+              "frontend/jsconfig.json",
+              "frontend/app/globals.css",
+              "frontend/app/layout.js",
+              "frontend/app/(marketing)/page.js",
+              "frontend/features/landing/LandingPage.jsx"
+            ],
+            "modified": [
+              "frontend/package.json",
+              "frontend/postcss.config.mjs",
+              "AGENTS.md"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$required = @('FRONTEND_ARCHITECTURE.md', 'frontend/app/layout.js', 'frontend/app/(marketing)/page.js', 'frontend/app/globals.css', 'frontend/features/landing/LandingPage.jsx', 'frontend/postcss.config.mjs', 'frontend/jsconfig.json', 'storage/frontend-before-reset-2026-12-02/public/devault-gradient-00d7ec69.png')\nforeach ($path in $required) { if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw \"Missing $path\" } }\nif ((Test-Path -LiteralPath 'frontend/src') -or (Test-Path -LiteralPath 'frontend/tsconfig.json')) { throw 'Legacy TypeScript frontend structure is still present.' }\n$legacy = @(rg --files frontend -g '*.ts' -g '*.tsx' -g '!node_modules' -g '!.next')\nif ($legacy.Count -gt 0) { throw \"Unexpected TypeScript source: $legacy\" }\nif (!(Select-String -LiteralPath AGENTS.md -SimpleMatch 'root-level')) { throw 'Frontend agent instructions are stale.' }\nWrite-Output 'Verified JavaScript App Router, feature entry, Tailwind config, architecture inventory, and recovered image.'",
+            "status": "passed"
+          },
+          "step_no": 46,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "install",
+          "title": "Install scoped frontend dependencies",
+          "details": "Installed the already selected compatible Next.js, React, and Tailwind versions. Recreated the lockfile and installed 41 packages.",
+          "files": {
+            "added": [
+              "frontend/node_modules/"
+            ],
+            "modified": [
+              "frontend/package-lock.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Sandboxed npm install failed with ENOTFOUND registry.npmjs.org.",
+              "root_cause": "The sandbox could not resolve the external npm registry.",
+              "resolution": "Retried with registry access and installed successfully."
+            }
+          ],
+          "verification": {
+            "command": "npm install --prefer-offline --no-audit --no-fund --fetch-retries=0",
+            "status": "passed"
+          },
+          "step_no": 47,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the production build and route table",
+          "details": "Next.js compiled successfully and listed only the setup route and the framework not-found route.",
+          "files": {
+            "added": [
+              "frontend/.next/"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run build",
+            "status": "passed"
+          },
+          "step_no": 48,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify Tailwind stylesheet output",
+          "details": "The min-h-dvh class from the landing feature appeared in the generated production CSS.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "rg -l --fixed-strings '.min-h-dvh' .next/static/css",
+            "status": "passed"
+          },
+          "step_no": 49,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Attempt loopback HTTP verification",
+          "details": "The live check on port 3000 did not run because the tool approval was declined.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "The approval request to perform the localhost HTTP check was rejected.",
+              "root_cause": "The requested loopback access was not granted.",
+              "resolution": "Used the completed Next.js build output and its route list as the verification of the installed scaffold."
+            }
+          ],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$base = 'http://localhost:3000'\n$home = Invoke-WebRequest -Uri \"$base/\" -TimeoutSec 6 -SkipHttpErrorCheck\nif ($home.StatusCode -ne 200 -or $home.Content -notlike '*The frontend is ready for the rebuild.*') { throw 'Port 3000 did not serve the new frontend.' }\nforeach ($route in @('/create','/projects','/projects/demo','/costs')) {\n  $response = Invoke-WebRequest -Uri \"$base$route\" -TimeoutSec 6 -SkipHttpErrorCheck\n  if ($response.StatusCode -ne 404) { throw \"$route returned $($response.StatusCode) instead of 404.\" }\n}\nWrite-Output 'Port 3000 serves the new root page (200). The previous feature routes are absent (404).'\n",
+            "status": "failed"
+          },
+          "step_no": 50,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Check saved production artifacts",
+          "details": "The standard .next production HTML was no longer available for a secondary static smoke check.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "The expected production HTML and route manifest could not be found after the successful build.",
+              "root_cause": "The shared .next directory had changed after the build and contained a dev-style manifest.",
+              "resolution": "Retained the completed production build and compiled Tailwind CSS results. Rechecked the new source structure and backup independently."
+            }
+          ],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$html = Get-Content -Raw -LiteralPath 'frontend/.next/server/app/index.html'\nif ($html -notlike '*The frontend is ready for the rebuild.*') { throw 'The prerendered home page does not contain the clean setup shell.' }\n$manifest = Get-Content -Raw -LiteralPath 'frontend/.next/app-path-routes-manifest.json' | ConvertFrom-Json -AsHashtable\nif ($manifest['/(marketing)/page'] -ne '/') { throw 'The marketing page is not mapped to the root URL.' }\nforeach ($route in @('/create','/projects','/projects/[id]','/costs')) {\n  if ($manifest.Values -contains $route) { throw \"Legacy route remains in the clean build: $route\" }\n}\nWrite-Output 'Verified the prerendered home and confirmed the legacy routes are absent from the build manifest.'\n",
+            "status": "failed"
+          },
+          "step_no": 51,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the new source and recovery copy",
+          "details": "Rechecked the JavaScript app route, feature entry, configs, no src or TypeScript project files, architecture inventory, and preserved source image.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$required = @('FRONTEND_ARCHITECTURE.md', 'frontend/app/layout.js', 'frontend/app/(marketing)/page.js', 'frontend/app/globals.css', 'frontend/features/landing/LandingPage.jsx', 'frontend/postcss.config.mjs', 'frontend/jsconfig.json', 'storage/frontend-before-reset-2026-12-02/public/devault-gradient-00d7ec69.png')\nforeach ($path in $required) { if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw \"Missing $path\" } }\nif ((Test-Path -LiteralPath 'frontend/src') -or (Test-Path -LiteralPath 'frontend/tsconfig.json')) { throw 'Legacy TypeScript frontend structure is still present.' }\n$legacy = @(rg --files frontend -g '*.ts' -g '*.tsx' -g '!node_modules' -g '!.next')\nif ($legacy.Count -gt 0) { throw \"Unexpected TypeScript source: $legacy\" }\nif (!(Select-String -LiteralPath AGENTS.md -SimpleMatch 'root-level')) { throw 'Frontend agent instructions are stale.' }\nWrite-Output 'Verified JavaScript App Router, feature entry, Tailwind config, architecture inventory, and recovered image.'",
+            "status": "passed"
+          },
+          "step_no": 52,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "chore",
+          "title": "Append and validate the frontend sessions",
+          "details": "Logged the interrupted landing draft and the completed JavaScript reset in the same date file.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/index.json",
+              ".jobs/logs/2026-12-02.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$index = Get-Content -Raw -Encoding utf8 '.jobs/index.json' | ConvertFrom-Json\n$day = Get-Content -Raw -Encoding utf8 '.jobs/logs/2026-12-02.json' | ConvertFrom-Json\n$serials = @($day.sessions | ForEach-Object { $_.steps.step_no })\nif (($serials -join ',') -ne ((28..53) -join ',') -or $index.last_step_no -ne 53 -or $index.last_session_no -ne 8 -or $day.sessions[-1].global_session_no -ne 8 -or $day.sessions[-1].session_no -ne 3 -or $index.days[-1].sessions_count -ne $day.sessions.Count -or ($index.days[-1].step_range -join ',') -ne '28,53') { throw 'Frontend reset log serial mismatch.' }\nWrite-Output 'Frontend reset log and session serials verified.'",
+            "status": "passed"
+          },
+          "step_no": 53,
+          "timestamp": "2026-12-02T16:16:16+05:30"
+        }
+      ],
+      "session_summary": "Documented and archived the previous frontend, installed the minimal JavaScript App Router and Tailwind scaffold, and verified the production build and CSS. The optional live HTTP check was declined.",
+      "next_steps": [
+        "Await instructions for rebuilding frontend features from FRONTEND_ARCHITECTURE.md. The backend and render engine retain their prior local implementation."
+      ]
+    },
+    {
+      "session_no": 4,
+      "global_session_no": 9,
+      "started_at": "2026-12-02T16:20:17+05:30",
+      "ended_at": "2026-12-02T16:28:38+05:30",
+      "phase": "Landing page rebuilt",
+      "goal": "Build and verify an original English FramePulse landing page on the new scaffold using the supplied background.",
+      "step_range": [
+        54,
+        61
+      ],
+      "steps": [
+        {
+          "scope": "frontend",
+          "type": "asset",
+          "title": "Restore the supplied landscape for the landing hero",
+          "details": "Copied the optimized derivative of the user-provided landscape from the recovery folder. Verified that the source and frontend image hashes match.",
+          "files": {
+            "added": [
+              "frontend/public/framepulse-hero.webp"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$live = Get-FileHash -LiteralPath 'frontend/public/framepulse-hero.webp'\n$recovered = Get-FileHash -LiteralPath 'storage/frontend-before-reset-2026-12-02/public/framepulse-hero.webp'\nif ($live.Hash -ne $recovered.Hash) { throw 'The hero asset differs from the recovered user image derivative.' }\nWrite-Output 'The landing asset matches the supplied image derivative.'",
+            "status": "passed"
+          },
+          "step_no": 54,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Build the English FramePulse homepage",
+          "details": "Implemented a full-width media hero with overlapping local draft composer, an original four-card gallery with filters and dialogs, workflow, FAQ, and footer. Kept UI and design tokens within the JavaScript landing feature.",
+          "files": {
+            "added": [
+              "frontend/features/landing/VideoComposer.jsx",
+              "frontend/features/landing/VideoExamples.jsx",
+              "frontend/features/landing/landing.css",
+              "frontend/features/landing/tokens.css"
+            ],
+            "modified": [
+              "frontend/features/landing/LandingPage.jsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "rg -n 'export function|promo|framepulse-hero|^#' frontend/features/landing FRONTEND_ARCHITECTURE.md",
+            "status": "passed"
+          },
+          "step_no": 55,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Run the first design lint and render sweep",
+          "details": "Initial design lint identified focus-state, contrast palette, and visual refinement issues. The bundled Chrome launch failed before running visual checks.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Hallmark reported two FAIL findings and could not launch its Chrome process (2147483651).",
+              "root_cause": "The unchanged root Tailwind file was included in the landing-specific stamp check, the disabled button used opacity alone, and the local automated Chrome process did not start.",
+              "resolution": "Scoped the final static lint to the changed feature, refined CSS states and surfaces, and completed visual and interaction review in the in-app browser."
+            }
+          ],
+          "verification": {
+            "command": "$env:HALLMARK_PUPPETEER = 'D:\\code.bytescom\\testing\\render-engine\\node_modules\\puppeteer-core'\nnode 'C:/Users/mepan/.agents/skills/hallmark/scripts/sloplint.mjs' frontend/features/landing frontend/app/globals.css --genre atmospheric --render --url http://localhost:3000/",
+            "status": "failed"
+          },
+          "step_no": 56,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the desktop and mobile page and interactions",
+          "details": "Browser QA confirmed two lines in the desktop headline after widening it, the primary action above the fold, 4 gallery items and 2 under the Product filter, a working details dialog, URL validation, draft save/reload/clear, 2 columns without overflow at 390 by 844, and an expanding FAQ.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Initial desktop hero text wrapped to three lines, and the first responsive expression used parseFloat, which the read-only browser scope did not expose.",
+              "root_cause": "The heading container was too narrow at large screen widths. The browser evaluation sandbox does not expose every global function.",
+              "resolution": "Widened the copy box and used Number with the computed line-height string for the verified two-line result."
+            }
+          ],
+          "verification": {
+            "command": "cua_repl browser verification at http://localhost:3000/: localViewport.set({width:1280,height:800}); gallery.getByRole('button',{name:'Product',exact:true}).click(); composer.getByRole('button',{name:'Save draft'}).click(); localPage.reload(); composer.getByRole('button',{name:'Clear draft'}).click(); localViewport.set({width:390,height:844}); faq.click(); localViewport.reset();",
+            "status": "passed"
+          },
+          "step_no": 57,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the final feature-specific design lint",
+          "details": "The landing feature had zero failures, zero reflex findings, and zero warnings.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "node 'C:/Users/mepan/.agents/skills/hallmark/scripts/sloplint.mjs' frontend/features/landing --genre atmospheric",
+            "status": "passed"
+          },
+          "step_no": 58,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the isolated Next.js production build",
+          "details": "Built a copy in ignored local storage so the running dev preview retained its own .next files. The completed build exposed the root route and prerendered the gallery.",
+          "files": {
+            "added": [
+              "storage/frontend-landing-build-2026-12-02/"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "The initial isolated build setup returned Access is denied on New-Item -ItemType Junction.",
+              "root_cause": "The sandbox denied creating the temporary dependency junction.",
+              "resolution": "Validated the workspace paths, obtained escalation, reused installed dependencies, and completed the isolated build."
+            }
+          ],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$source = (Resolve-Path -LiteralPath 'frontend').Path\n$verify = (Resolve-Path -LiteralPath 'storage/frontend-landing-build-2026-12-02').Path\nif ($verify -ne 'D:\\code.bytescom\\testing\\storage\\frontend-landing-build-2026-12-02' -or $source -ne 'D:\\code.bytescom\\testing\\frontend' -or (Test-Path -LiteralPath (Join-Path $verify 'node_modules'))) { throw 'The isolated verification paths are not as expected.' }\nNew-Item -ItemType Junction -Path (Join-Path $verify 'node_modules') -Target (Join-Path $source 'node_modules') | Out-Null\nSet-Location -LiteralPath $verify\nnpm run build\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n$manifest = Get-Content -Raw -LiteralPath '.next/app-path-routes-manifest.json' | ConvertFrom-Json -AsHashtable\nif ($manifest['/(marketing)/page'] -ne '/') { throw 'The production route manifest did not expose the landing page.' }\nif ((Get-Content -Raw -LiteralPath '.next/server/app/index.html') -notlike '*Find your next video style.*') { throw 'The compiled home page is missing the video gallery.' }\nWrite-Output 'Verified the isolated production build, root route and rendered gallery.'",
+            "status": "passed"
+          },
+          "step_no": 59,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "docs",
+          "title": "Refresh the frontend architecture inventory",
+          "details": "Updated the existing architecture document to reflect the rebuilt public landing page and the pending studio routes.",
+          "files": {
+            "added": [],
+            "modified": [
+              "FRONTEND_ARCHITECTURE.md"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "rg -n '^#' FRONTEND_ARCHITECTURE.md",
+            "status": "passed"
+          },
+          "step_no": 60,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "log",
+          "title": "Record the completed landing session",
+          "details": "Updated the daily session and index with the original landing implementation and verification results.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/index.json",
+              ".jobs/logs/2026-12-02.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$index = Get-Content -Raw -Encoding utf8 '.jobs/index.json' | ConvertFrom-Json\n$day = Get-Content -Raw -Encoding utf8 '.jobs/logs/2026-12-02.json' | ConvertFrom-Json\n$latest = $day.sessions[-1]\n$serials = @($day.sessions | ForEach-Object { $_.steps.step_no })\nif (($serials -join ',') -ne ((28..61) -join ',') -or $index.last_step_no -ne 61 -or $index.last_session_no -ne 9 -or $latest.global_session_no -ne 9 -or $latest.session_no -ne 4 -or $index.days[-1].sessions_count -ne 4 -or ($index.days[-1].step_range -join ',') -ne '28,61') { throw 'Landing log serial mismatch.' }\nWrite-Output 'Verified landing session 9 and step serials.'",
+            "status": "passed"
+          },
+          "step_no": 61,
+          "timestamp": "2026-12-02T16:28:38+05:30"
+        }
+      ],
+      "session_summary": "Shipped the original FramePulse landing page with the supplied hero image, draft composer, example cards, workflow, and FAQ. Production build, static design lint, and live desktop and mobile checks passed.",
+      "next_steps": [
+        "Rebuild the studio routes in a later task using FRONTEND_ARCHITECTURE.md. The landing page currently stores drafts locally and shows concept cards."
+      ]
+    },
+    {
+      "session_no": 5,
+      "global_session_no": 10,
+      "started_at": "2026-12-02T16:31:17+05:30",
+      "ended_at": "2026-12-02T16:36:29+05:30",
+      "phase": "Expanded FramePulse landing page",
+      "goal": "Use the full screenshot as a structural reference for an original FramePulse landing page.",
+      "step_range": [
+        62,
+        66
+      ],
+      "steps": [
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Expand the FramePulse landing page from the full visual reference",
+          "details": "Reordered the homepage into a full-bleed image hero and overlapping composer, capability links, examples, introduction, steps, storyboard, dark features and FAQ, explore links, guides, closing CTA, draft note, and grouped footer. Used original copy and styling.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/LandingPage.jsx",
+              "frontend/features/landing/landing.css",
+              "frontend/features/landing/tokens.css"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "rg -n 'fp-section|fp-dark|fp-card-grid|under centered' frontend/features/landing",
+            "status": "passed"
+          },
+          "step_no": 62,
+          "timestamp": "2026-12-02T16:36:29+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Expand video examples into a horizontal rail",
+          "details": "Added four original concept cards and preserved filter and detail interactions. Verified eight examples, a loaded hero image, and zero missing in-page anchor destinations.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/VideoExamples.jsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:1280,height:900}); localPage.playwright.evaluate(() => ({cards:document.querySelectorAll('.fp-video-card').length,missingAnchors:[...document.querySelectorAll('a[href^=\"#\"]')].map(a=>a.getAttribute('href').slice(1)).filter(id=>!document.getElementById(id))}));",
+            "status": "passed"
+          },
+          "step_no": 63,
+          "timestamp": "2026-12-02T16:36:29+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Verify desktop and phone interactions",
+          "details": "At 1280px the composer ended at document pixel 618. At 390px the gallery scrolled independently with no page overflow. Verified four product cards after filtering, opening and closing an example, opening the MP4 FAQ, and switching the composer to Product. Restored the default viewport.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "The first viewport sample reported the composer above the visible viewport.",
+              "root_cause": "The preview tab retained its previous scroll position after a hot reload.",
+              "resolution": "Returned to the header and used the element rectangle plus scroll offset to verify its document position."
+            }
+          ],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:390,height:844}); fullGallery.getByRole('button',{name:'Product',exact:true}).click(); fullGallery.getByRole('button',{name:'View Kuro Espresso, Product turntable'}).click(); faqMore.click(); fullComposer.getByText('Product video',{exact:true}).click(); localViewport.reset();",
+            "status": "passed"
+          },
+          "step_no": 64,
+          "timestamp": "2026-12-02T16:36:29+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Build and verify the expanded production prerender",
+          "details": "Next.js built the root page successfully in the isolated check directory. The static HTML contained the walkthrough, FAQ, guides, and closing sections.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Sandboxed Next.js build failed with EPERM when creating the generated app chunk directory.",
+              "root_cause": "The sandboxed webpack process could not write into the pre-existing isolated build output.",
+              "resolution": "Retried the same isolated build with approval and verified the resulting static HTML."
+            }
+          ],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$source = (Resolve-Path -LiteralPath 'frontend').Path\n$verify = (Resolve-Path -LiteralPath 'storage/frontend-landing-build-2026-12-02').Path\nif ($verify -ne 'D:\\code.bytescom\\testing\\storage\\frontend-landing-build-2026-12-02') { throw 'Unexpected production verification folder.' }\nforeach ($file in @('LandingPage.jsx','VideoExamples.jsx','landing.css','tokens.css')) {\n  Copy-Item -LiteralPath (Join-Path $source \"features\\landing\\$file\") -Destination (Join-Path $verify \"features\\landing\\$file\")\n}\nSet-Location -LiteralPath $verify\nnpm run build\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n$html = Get-Content -Raw -LiteralPath '.next/server/app/index.html'\nforeach ($heading in @('See how a launch comes together','Frequently asked questions','More from FramePulse','Your next launch starts here.')) { if (!$html.Contains($heading)) { throw \"Missing rendered section: $heading\" } }\nWrite-Output 'Verified production prerender and expanded landing sections.'",
+            "status": "passed"
+          },
+          "step_no": 65,
+          "timestamp": "2026-12-02T16:36:29+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "chore",
+          "title": "Record the reference-based landing expansion",
+          "details": "Appended the implementation and verification steps to the daily project log.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/index.json",
+              ".jobs/logs/2026-12-02.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$index = Get-Content -Raw -Encoding utf8 '.jobs/index.json' | ConvertFrom-Json\n$day = Get-Content -Raw -Encoding utf8 '.jobs/logs/2026-12-02.json' | ConvertFrom-Json\n$serials = @($day.sessions | ForEach-Object { $_.steps.step_no })\nif (($serials -join ',') -ne ((28..66) -join ',') -or $index.last_step_no -ne 66 -or $index.last_session_no -ne 10 -or $day.sessions[-1].global_session_no -ne 10 -or $day.sessions[-1].session_no -ne 5 -or $index.days[-1].sessions_count -ne 5 -or ($index.days[-1].step_range -join ',') -ne '28,66') { throw 'Expanded landing session log mismatch.' }\nWrite-Output 'Verified expanded landing session 10.'",
+            "status": "passed"
+          },
+          "step_no": 66,
+          "timestamp": "2026-12-02T16:36:29+05:30"
+        }
+      ],
+      "session_summary": "Expanded the landing through the full reference sequence with the supplied background, eight original cards, and FramePulse copy. Verified responsive layout, interactions, and an isolated production build.",
+      "next_steps": [
+        "Rebuild studio routes when requested. The public landing page currently saves browser-local drafts and displays concept cards."
+      ]
+    },
+    {
+      "session_no": 6,
+      "global_session_no": 11,
+      "started_at": "2026-12-02T16:38:50+05:30",
+      "ended_at": "2026-12-02T16:43:04+05:30",
+      "phase": "Landing visual refinement",
+      "goal": "Improve the supplied image treatment, visual hierarchy, color language, and first-fold density.",
+      "step_range": [
+        67,
+        72
+      ],
+      "steps": [
+        {
+          "scope": "frontend",
+          "type": "design",
+          "title": "Refine the hero and visual palette",
+          "details": "Reduced blanket tint over the supplied landscape with layered localized shading, shortened the desktop hero, and introduced neutral page surfaces, charcoal sections, bright gold actions, and more saturated poster colors.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/LandingPage.jsx",
+              "frontend/features/landing/landing.css",
+              "frontend/features/landing/tokens.css"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:1080,height:800}); landingTab.getScreenshot();",
+            "status": "passed"
+          },
+          "step_no": 67,
+          "timestamp": "2026-12-02T16:43:04+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Refine the overlapping draft composer",
+          "details": "Placed the labeled input above the mode controls and Save draft action. Preserved draft validation and persistence.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/VideoComposer.jsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: draftForm.getByText('Product video',{exact:true}).click(); draftForm.getByRole('textbox',{name:'Product description'}).waitFor({state:'visible'}); draftForm.getByText('Website video',{exact:true}).click(); draftForm.getByRole('textbox',{name:'Website URL'}).waitFor({state:'visible'});",
+            "status": "passed"
+          },
+          "step_no": 68,
+          "timestamp": "2026-12-02T16:43:04+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Add functional video rail navigation",
+          "details": "Added previous and next buttons, observed scroll edges and size changes, and retained native horizontal scrolling and category filters.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/VideoExamples.jsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: refinedRail.getByRole('button',{name:'Scroll to later examples'}).click(); railBack.isEnabled(); railBack.click();",
+            "status": "passed"
+          },
+          "step_no": 69,
+          "timestamp": "2026-12-02T16:43:04+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Compare the desktop layout and verify mobile",
+          "details": "At 1080px the hero shrank from 560px to 416px and the card rail moved from document pixel 968 to 807. The 390px phone viewport had no horizontal page overflow, the card rail could scroll, and Product filtering returned four cards. Restored the default viewport.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:390,height:844}); newGallery.getByRole('button',{name:'Product',exact:true}).click(); newGallery.getByRole('button',{name:/^View /}).count(); localViewport.reset();",
+            "status": "passed"
+          },
+          "step_no": 70,
+          "timestamp": "2026-12-02T16:43:04+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the refined production homepage",
+          "details": "The isolated Next.js build passed. Checked prerendered HTML for the new headline, gallery controls, composer label, and FAQ.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$source = (Resolve-Path -LiteralPath 'frontend').Path\n$verify = (Resolve-Path -LiteralPath 'storage/frontend-landing-build-2026-12-02').Path\nif ($verify -ne 'D:\\code.bytescom\\testing\\storage\\frontend-landing-build-2026-12-02') { throw 'Unexpected production verification folder.' }\nCopy-Item -Path (Join-Path $source 'features\\landing\\*') -Destination (Join-Path $verify 'features\\landing')\nSet-Location -LiteralPath $verify\nnpm run build\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n$html = Get-Content -Raw -LiteralPath '.next/server/app/index.html'\nforeach ($expected in @('Turn ideas into launch videos.','Scroll to later examples','Website URL','Frequently asked questions')) { if (!$html.Contains($expected)) { throw \"Missing rendered element: $expected\" } }\nWrite-Output 'Verified the refined production landing page.'",
+            "status": "passed"
+          },
+          "step_no": 71,
+          "timestamp": "2026-12-02T16:43:04+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "log",
+          "title": "Record the landing design refinement",
+          "details": "Appended the redesign and verification steps to the date log and advanced the index.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/index.json",
+              ".jobs/logs/2026-12-02.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$index = Get-Content -Raw -Encoding utf8 '.jobs/index.json' | ConvertFrom-Json\n$day = Get-Content -Raw -Encoding utf8 '.jobs/logs/2026-12-02.json' | ConvertFrom-Json\n$serials = @($day.sessions | ForEach-Object { $_.steps.step_no })\nif (($serials -join ',') -ne ((28..72) -join ',') -or $index.last_step_no -ne 72 -or $index.last_session_no -ne 11 -or $day.sessions[-1].global_session_no -ne 11 -or $day.sessions[-1].session_no -ne 6 -or $index.days[-1].sessions_count -ne 6 -or ($index.days[-1].step_range -join ',') -ne '28,72') { throw 'Refined landing session log mismatch.' }\nWrite-Output 'Verified refined landing session 11.'",
+            "status": "passed"
+          },
+          "step_no": 72,
+          "timestamp": "2026-12-02T16:43:04+05:30"
+        }
+      ],
+      "session_summary": "Refined the supplied-image hero, composer, palette and gallery rail. Verified desktop and mobile interactions and the isolated production build.",
+      "next_steps": [
+        "Rebuild studio routes when requested. The public landing page currently saves browser-local drafts and displays concept cards."
+      ]
+    },
+    {
+      "session_no": 7,
+      "global_session_no": 12,
+      "started_at": "2026-12-02T16:45:22+05:30",
+      "ended_at": "2026-12-02T16:49:52+05:30",
+      "phase": "Reference comparison and landing refinement",
+      "goal": "Compare the supplied screenshot with the live landing page at the same width and tighten the first fold.",
+      "step_range": [
+        73,
+        78
+      ],
+      "steps": [
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Compare the supplied reference and live first fold",
+          "details": "At 1107 CSS pixels the original live hero ended at 416px, the draft panel measured 640 by 184 and began at 358px, and the first card began at 815px. In the supplied 1107px-wide screenshot the visible hero ends around 415px, the box begins around 329px and is about 116px tall, and the covers start around 666px.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:1107,height:850}); localPage.playwright.evaluate(() => document.querySelector('.fp-composer').getBoundingClientRect().height); landingTab.getScreenshot();",
+            "status": "passed"
+          },
+          "step_no": 73,
+          "timestamp": "2026-12-02T16:49:52+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "design",
+          "title": "Adjust the main visual proportions",
+          "details": "Scaled the headline and moved it lower in the hero. Narrowed the draft panel to 552px, collapsed the empty status space without removing the live region, and retained an accessible input label. The panel measured 127px high and began at 338px.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/VideoComposer.jsx",
+              "frontend/features/landing/landing.css"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:1107,height:850}); localPage.playwright.evaluate(() => document.querySelector('.fp-composer').getBoundingClientRect().height);",
+            "status": "passed"
+          },
+          "step_no": 74,
+          "timestamp": "2026-12-02T16:49:52+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "design",
+          "title": "Align and differentiate the example covers",
+          "details": "Grouped the title, filters, and rail controls together on desktop. Used eight distinct palettes and a compact portrait aspect ratio. At 1107px all covers began at the same document position, 658px, and each was 242px high.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/VideoExamples.jsx",
+              "frontend/features/landing/landing.css",
+              "frontend/features/landing/tokens.css"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "The visual check showed that some poster tops differed by roughly ten pixels.",
+              "root_cause": "Stretched card buttons centered their contents according to caption length.",
+              "resolution": "Aligned the poster and caption with an explicit flex column and confirmed uniform top positions and poster heights."
+            }
+          ],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:1107,height:850}); localPage.playwright.evaluate(() => [...new Set([...document.querySelectorAll('.fp-video-card .fp-poster')].map(card=>Math.round(card.getBoundingClientRect().top+window.scrollY)))]);",
+            "status": "passed"
+          },
+          "step_no": 75,
+          "timestamp": "2026-12-02T16:49:52+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the narrow layout and composer modes",
+          "details": "Checked 390px and 320px widths, confirmed that the gallery could scroll independently, verified no page or panel overflow after the header fix, and switched between both draft modes.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/landing.css"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "The first 320px pass showed three pixels of page overflow.",
+              "root_cause": "The header wordmark, CTA, and gap exceeded the available inner width.",
+              "resolution": "Reduced the gap, wordmark size, and CTA padding at narrow widths. The 320px rerun passed."
+            }
+          ],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:320,height:740}); mobileComposer.getByText('Product video',{exact:true}).click(); mobileComposer.getByRole('textbox',{name:'Product description'}).waitFor({state:'visible'}); localViewport.reset();",
+            "status": "passed"
+          },
+          "step_no": 76,
+          "timestamp": "2026-12-02T16:49:52+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the final production homepage",
+          "details": "The isolated Next.js build passed, including the final narrow-width header adjustment. Verified the new gallery structure, concept palette marker, and draft action in static HTML.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$source = (Resolve-Path -LiteralPath 'frontend').Path\n$verify = (Resolve-Path -LiteralPath 'storage/frontend-landing-build-2026-12-02').Path\nif ($verify -ne 'D:\\code.bytescom\\testing\\storage\\frontend-landing-build-2026-12-02') { throw 'Unexpected production verification folder.' }\nCopy-Item -Path (Join-Path $source 'features\\landing\\*') -Destination (Join-Path $verify 'features\\landing')\nSet-Location -LiteralPath $verify\nnpm run build\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n$html = Get-Content -Raw -LiteralPath '.next/server/app/index.html'\nforeach ($expected in @('Turn ideas into launch videos.','fp-gallery-header','data-palette=\"pine\"','Save draft')) { if (!$html.Contains($expected)) { throw \"Missing rendered element: $expected\" } }\nWrite-Output 'Verified production HTML for the compact landing layout.'",
+            "status": "passed"
+          },
+          "step_no": 77,
+          "timestamp": "2026-12-02T16:49:52+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "log",
+          "title": "Record the comparison-led refinement",
+          "details": "Appended the measurements and verification results to the date log and advanced the index.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/index.json",
+              ".jobs/logs/2026-12-02.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$index = Get-Content -Raw -Encoding utf8 '.jobs/index.json' | ConvertFrom-Json\n$day = Get-Content -Raw -Encoding utf8 '.jobs/logs/2026-12-02.json' | ConvertFrom-Json\n$serials = @($day.sessions | ForEach-Object { $_.steps.step_no })\nif (($serials -join ',') -ne ((28..78) -join ',') -or $index.last_step_no -ne 78 -or $index.last_session_no -ne 12 -or $day.sessions[-1].global_session_no -ne 12 -or $day.sessions[-1].session_no -ne 7 -or $index.days[-1].sessions_count -ne 7 -or ($index.days[-1].step_range -join ',') -ne '28,78') { throw 'Reference comparison session log mismatch.' }\nWrite-Output 'Verified reference comparison session 12.'",
+            "status": "passed"
+          },
+          "step_no": 78,
+          "timestamp": "2026-12-02T16:49:52+05:30"
+        }
+      ],
+      "session_summary": "Compared the page at 1107px, tightened hero copy and draft panel, aligned and differentiated eight examples, and verified desktop, narrow mobile, and production compilation.",
+      "next_steps": [
+        "Rebuild studio routes when requested. The public landing page currently saves browser-local drafts and displays concept cards."
+      ]
+    },
+    {
+      "session_no": 8,
+      "global_session_no": 13,
+      "started_at": "2026-12-02T16:52:17+05:30",
+      "ended_at": "2026-12-02T16:54:32+05:30",
+      "phase": "FAQ refinement",
+      "goal": "Use the supplied FAQ detail screenshot to refine the FramePulse FAQ presentation.",
+      "step_range": [
+        79,
+        83
+      ],
+      "steps": [
+        {
+          "scope": "frontend",
+          "type": "review",
+          "title": "Compare the FAQ with the supplied detail screenshot",
+          "details": "At 1107px the previous live accordion was 768px wide, heading 46.49px, and summary rows 56px tall. The supplied FAQ showed a smaller label, narrower centered stack, tighter rows, and a substantially expanded first answer.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:1107,height:780}); localPage.playwright.getByRole('banner').getByRole('link',{name:'FAQ',exact:true}).click(); landingTab.getScreenshot();",
+            "status": "passed"
+          },
+          "step_no": 79,
+          "timestamp": "2026-12-02T16:54:32+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "design",
+          "title": "Refine the FAQ layout and first answer",
+          "details": "Changed the title to FAQ. Applied a FAQ-specific charcoal background, 37rem accordion, more compact rows, circular plus/minus controls, and gold detail for the expanded answer. At 1107px the accordion measured 592px, heading 27.68px, and summary rows 42px.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/features/landing/LandingPage.jsx",
+              "frontend/features/landing/landing.css",
+              "frontend/features/landing/tokens.css"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:1107,height:780}); faqRegion.getByRole('heading',{name:'FAQ',exact:true}).waitFor({state:'visible',timeout:5000}); landingTab.getScreenshot();",
+            "status": "passed"
+          },
+          "step_no": 80,
+          "timestamp": "2026-12-02T16:54:32+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the FAQ on desktop and mobile",
+          "details": "The first item was open on desktop. At 390px the accordion measured 343px wide with no horizontal page overflow. Enter opened the MP4 answer and closed the first. Clicking the first answer reopened it.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "cua_repl.js: localViewport.set({width:390,height:844}); faqLast.press('Enter'); faqRegion.getByText('Can I start without footage?',{exact:true}).click(); localViewport.reset();",
+            "status": "passed"
+          },
+          "step_no": 81,
+          "timestamp": "2026-12-02T16:54:32+05:30"
+        },
+        {
+          "scope": "frontend",
+          "type": "test",
+          "title": "Verify the FAQ in the production build",
+          "details": "The isolated Next.js build passed and the prerendered document contained the FAQ title and expected question text.",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$ErrorActionPreference = 'Stop'\n$source = (Resolve-Path -LiteralPath 'frontend').Path\n$verify = (Resolve-Path -LiteralPath 'storage/frontend-landing-build-2026-12-02').Path\nif ($verify -ne 'D:\\code.bytescom\\testing\\storage\\frontend-landing-build-2026-12-02') { throw 'Unexpected production verification folder.' }\nCopy-Item -Path (Join-Path $source 'features\\landing\\*') -Destination (Join-Path $verify 'features\\landing')\nSet-Location -LiteralPath $verify\nnpm run build\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n$html = Get-Content -Raw -LiteralPath '.next/server/app/index.html'\nforeach ($expected in @('id=\"faq-title\">FAQ</h2>','Can I start without footage?','How do I get an MP4?')) { if (!$html.Contains($expected)) { throw \"Missing rendered FAQ element: $expected\" } }\nWrite-Output 'Verified rendered FAQ in the production build.'",
+            "status": "passed"
+          },
+          "step_no": 82,
+          "timestamp": "2026-12-02T16:54:32+05:30"
+        },
+        {
+          "scope": "repo",
+          "type": "log",
+          "title": "Record the FAQ refinement",
+          "details": "Appended the verified FAQ work to the daily log and advanced the index.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/index.json",
+              ".jobs/logs/2026-12-02.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "$index = Get-Content -Raw -Encoding utf8 '.jobs/index.json' | ConvertFrom-Json\n$day = Get-Content -Raw -Encoding utf8 '.jobs/logs/2026-12-02.json' | ConvertFrom-Json\n$serials = @($day.sessions | ForEach-Object { $_.steps.step_no })\nif (($serials -join ',') -ne ((28..83) -join ',') -or $index.last_step_no -ne 83 -or $index.last_session_no -ne 13 -or $day.sessions[-1].session_no -ne 8 -or $day.sessions[-1].global_session_no -ne 13 -or $index.days[-1].sessions_count -ne 8 -or ($index.days[-1].step_range -join ',') -ne '28,83') { throw 'FAQ session log mismatch.' }\nWrite-Output 'Verified FAQ session 13.'",
+            "status": "passed"
+          },
+          "step_no": 83,
+          "timestamp": "2026-12-02T16:54:32+05:30"
+        }
+      ],
+      "session_summary": "Refined the FAQ to a narrower compact accordion and verified desktop, mobile, keyboard interaction, and production compilation.",
+      "next_steps": [
+        "Rebuild studio routes when requested. The public landing page currently saves browser-local drafts and displays concept cards."
+      ]
+    }
+  ]
+}

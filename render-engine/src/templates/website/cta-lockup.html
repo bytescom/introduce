@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{brandName}} — CTA Lockup</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{bgColor}}; color: #ffffff; font-family: system-ui, sans-serif; }
+    .stage { width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at center, {{accentColor}}44, {{bgColor}} 65%); }
+    .logo { font-size: 32px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: {{accentColor}}; margin-bottom: 24px; }
+    .headline { font-size: 86px; font-weight: 800; max-width: 1380px; line-height: 1.05; margin-bottom: 24px; }
+    .subhead { font-size: 30px; color: #cbd5e1; max-width: 960px; margin-bottom: 48px; }
+    .cta { padding: 24px 52px; border-radius: 16px; background: {{accentColor}}; font-size: 30px; font-weight: 700; color: #fff; }
+    .domain { margin-top: 26px; font-size: 24px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="{{duration}}" class="stage">
+    <div id="hf-brand" data-hf-id="hf-brand" data-slot="brandName" class="logo">{{brandName}}</div>
+    <h1 id="hf-headline" data-hf-id="hf-headline" data-slot="headline" class="headline">{{headline}}</h1>
+    <p id="hf-subhead" data-hf-id="hf-subhead" data-slot="subhead" class="subhead">{{subhead}}</p>
+    <div id="hf-cta" data-hf-id="hf-cta" data-slot="ctaText" class="cta">{{ctaText}}</div>
+    <div id="hf-domain" data-hf-id="hf-domain" data-slot="domain" class="domain">{{domain}}</div>
+  </div>
+  <script src="./gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#hf-brand", { opacity: 0, y: -20, duration: 0.45 }, 0)
+      .from("#hf-headline", { opacity: 0, scale: 0.94, duration: 0.65, ease: "power3.out" }, 0.2)
+      .from("#hf-subhead", { opacity: 0, y: 20, duration: 0.5 }, 0.45)
+      .from("#hf-cta", { opacity: 0, y: 24, scale: 0.9, duration: 0.5, ease: "back.out(1.7)" }, 0.75)
+      .from("#hf-domain", { opacity: 0, duration: 0.4 }, 1.0);
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

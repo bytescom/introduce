@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{brandName}} — App Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{bgColor}}; color: #f8fafc; font-family: system-ui, sans-serif; }
+    .stage { width: 1920px; height: 1080px; padding: 80px 110px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; background: linear-gradient(120deg, {{bgColor}}, #131826); }
+    .tag { font-size: 20px; font-weight: 700; color: {{accentColor}}; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 20px; }
+    .headline { font-size: 68px; font-weight: 800; line-height: 1.06; margin-bottom: 24px; }
+    .subhead { font-size: 28px; color: #94a3b8; line-height: 1.45; margin-bottom: 38px; }
+    .cta { display: inline-block; padding: 18px 36px; border-radius: 14px; background: {{accentColor}}; color: #fff; font-size: 24px; font-weight: 700; }
+    .panel { height: 760px; border-radius: 28px; border: 1px solid #ffffff1a; background: #0e131f; padding: 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 36px 90px rgba(0,0,0,0.55); }
+    .metric { border-radius: 18px; border: 1px solid {{accentColor}}33; background: #151c2e; padding: 28px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="{{duration}}" class="stage">
+    <div>
+      <div id="hf-brand" data-hf-id="hf-brand" data-slot="brandName" class="tag">{{brandName}}</div>
+      <h1 id="hf-headline" data-hf-id="hf-headline" data-slot="headline" class="headline">{{headline}}</h1>
+      <p id="hf-subhead" data-hf-id="hf-subhead" data-slot="subhead" class="subhead">{{subhead}}</p>
+      <span id="hf-cta" data-hf-id="hf-cta" data-slot="ctaText" class="cta">{{ctaText}}</span>
+    </div>
+    <div id="hf-panel" data-hf-id="hf-panel" class="panel">
+      <div class="metric" id="hf-m1" data-hf-id="hf-m1">
+        <div style="font-size: 20px; color: #94a3b8;">Primary Highlight</div>
+        <div style="font-size: 42px; font-weight: 800; margin-top: 8px;">{{featureTitle}}</div>
+      </div>
+      <div class="metric" id="hf-m2" data-hf-id="hf-m2">
+        <div style="font-size: 20px; color: #94a3b8;">Workflow Impact</div>
+        <div style="font-size: 32px; font-weight: 600; margin-top: 8px; color: #e2e8f0;">{{featureBody}}</div>
+      </div>
+      <div class="metric" id="hf-m3" data-hf-id="hf-m3">
+        <div style="font-size: 20px; color: #94a3b8;">Live Domain</div>
+        <div style="font-size: 30px; font-weight: 700; margin-top: 8px; color: {{accentColor}};">{{domain}}</div>
+      </div>
+    </div>
+  </div>
+  <script src="./gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#hf-brand", { opacity: 0, x: -30, duration: 0.4 }, 0)
+      .from("#hf-headline", { opacity: 0, y: 34, duration: 0.6 }, 0.15)
+      .from("#hf-subhead", { opacity: 0, y: 24, duration: 0.5 }, 0.35)
+      .from("#hf-cta", { opacity: 0, scale: 0.92, duration: 0.4 }, 0.55)
+      .from("#hf-panel", { opacity: 0, x: 70, duration: 0.7 }, 0.3)
+      .from(["#hf-m1", "#hf-m2", "#hf-m3"], { opacity: 0, y: 30, stagger: 0.2, duration: 0.5 }, 0.65);
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

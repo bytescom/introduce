@@ -1,0 +1,292 @@
+/* The sidebar's containers: a head that stays, a body that scrolls, a pinned foot.
+   The head sits level with the main card's header bar. */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 15.5rem;
+  padding: 1.125rem 0.75rem 1rem;
+  overflow: hidden;
+  contain: layout style;
+  background: transparent;
+  transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.rail {
+  display: none;
+}
+
+@media (width >= 64rem) {
+  .sidebar[data-rail="true"] {
+    width: 4rem;
+    padding: 1.125rem 0.625rem 1rem;
+  }
+  .sidebar[data-rail="true"] .full {
+    display: none;
+  }
+  .sidebar[data-rail="true"] .rail {
+    display: block;
+  }
+  .sidebar[data-rail="true"] .item,
+  .sidebar[data-rail="true"] .account {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .sidebar[data-rail="true"] .nav {
+    padding-inline: 0.125rem;
+  }
+  .sidebar[data-rail="true"] .upgrade {
+    padding-inline: 0;
+  }
+  .sidebar[data-rail="true"] .head {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+@media (width < 64rem) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: min(17.5rem, 84vw);
+    padding: 1rem 0.75rem;
+    border-right: 1px solid var(--lg-border);
+    border-radius: 0;
+    background-color: var(--lg-popover);
+    background-image: var(--lg-sheen);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: var(--shadow-float);
+    will-change: transform;
+    transform: translateX(-105%);
+    transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .sidebar[data-open="true"] {
+    transform: none;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 0.5rem;
+}
+
+/* Holds the sections; only this part scrolls when the list is taller than the sidebar */
+.body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  padding-inline: 0.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  color: var(--color-primary);
+  font: 750 1.0625rem var(--font-heading);
+  letter-spacing: -0.03em;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2.5rem;
+  padding-inline: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    color var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid),
+    box-shadow var(--duration-quick) var(--ease-fluid);
+}
+
+.item:hover {
+  background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+  color: var(--color-primary);
+}
+
+.item[aria-current="page"],
+.item[data-active="true"] {
+  background-color: var(--lg-surface-strong);
+  background-image: var(--lg-sheen);
+  border-color: var(--lg-border);
+  color: var(--color-primary);
+  font-weight: 500;
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+}
+
+:global(.dark) .item[aria-current="page"],
+:global(.dark) .item[data-active="true"] {
+  background-color: var(--lg-surface-strong);
+  background-image: var(--lg-sheen);
+  border-color: var(--lg-border);
+  color: var(--color-primary);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+}
+
+.activeChevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-muted);
+  opacity: 0.85;
+}
+
+.item:focus-visible,
+.account:focus-visible,
+.railButton:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: auto;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.5rem;
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.4375rem 0.5rem;
+  border-radius: 0.625rem;
+  white-space: nowrap;
+  color: var(--color-primary);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-fluid);
+}
+
+.account:hover,
+.account[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #2f7f86;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Sized and colored here; each button sets its own display and breakpoints. */
+.railButton {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.625rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    color var(--duration-quick) var(--ease-fluid);
+}
+
+.railButton:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  color: var(--color-primary);
+}
+
+.railExpand {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-fluid),
+    color var(--duration-quick) var(--ease-fluid);
+}
+
+.railExpand:hover,
+.railExpand:focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  color: var(--color-primary);
+}
+
+.railExpand:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.railLogo {
+  display: grid;
+  place-items: center;
+  transition:
+    opacity var(--duration-quick) var(--ease-fluid),
+    transform var(--duration-quick) var(--ease-fluid);
+}
+
+.railOpenIcon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity var(--duration-quick) var(--ease-fluid),
+    transform var(--duration-quick) var(--ease-fluid);
+}
+
+.railExpand:is(:hover, :focus-visible) .railLogo {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.railExpand:is(:hover, :focus-visible) .railOpenIcon {
+  opacity: 1;
+  transform: scale(1);
+}

@@ -1,0 +1,908 @@
+{
+  "date": "2026-11-29",
+  "sessions": [
+    {
+      "session_no": 1,
+      "global_session_no": 1,
+      "started_at": "2026-11-29T17:05:09+05:30",
+      "ended_at": "2026-11-29T17:18:00+05:30",
+      "phase": "Phase 1 - Foundation",
+      "goal": "Initialize clean 3-folder zero-Docker monorepo, SQLAlchemy 2.0 async schema + Alembic, render-engine skeleton, Next.js App Router scaffold, and verify live boot + health endpoints",
+      "step_range": [1, 5],
+      "steps": [
+        {
+          "step_no": 1,
+          "timestamp": "2026-11-29T17:08:23+05:30",
+          "scope": "root",
+          "type": "chore",
+          "title": "Initialize monorepo root, AGENTS.md, env template, gitignore, README, and storage placeholder",
+          "details": "Created AGENTS.md enforcing .jobs logging and 3-folder architecture boundaries, .gitignore, .env.example, README.md, storage/.gitkeep, and initialized git repository.",
+          "files": {
+            "added": [
+              "AGENTS.md",
+              ".gitignore",
+              ".env.example",
+              "README.md",
+              "storage/.gitkeep"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "git -C d:\\code.bytescom\\testing status --short",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 2,
+          "timestamp": "2026-11-29T17:12:26+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Build FastAPI domain skeleton, async SQLite/SQLAlchemy schema, Alembic migration, and unit tests",
+          "details": "Created backend/pyproject.toml, core infrastructure (config, database, local storage, in-memory SSE event bus, PBKDF2/HMAC + SSRF security), auth/uploads/projects/costs domains, Alembic 0001_initial_schema creating all 7 tables, and 5 async integration tests.",
+          "files": {
+            "added": [
+              "backend/pyproject.toml",
+              "backend/alembic.ini",
+              "backend/alembic/env.py",
+              "backend/alembic/script.py.mako",
+              "backend/alembic/versions/0001_initial_schema.py",
+              "backend/src/__init__.py",
+              "backend/src/main.py",
+              "backend/src/core/__init__.py",
+              "backend/src/core/config.py",
+              "backend/src/core/database.py",
+              "backend/src/core/storage.py",
+              "backend/src/core/events.py",
+              "backend/src/core/security.py",
+              "backend/src/domains/__init__.py",
+              "backend/src/domains/auth/__init__.py",
+              "backend/src/domains/auth/models.py",
+              "backend/src/domains/auth/schemas.py",
+              "backend/src/domains/auth/services.py",
+              "backend/src/domains/auth/router.py",
+              "backend/src/domains/uploads/__init__.py",
+              "backend/src/domains/uploads/schemas.py",
+              "backend/src/domains/uploads/services.py",
+              "backend/src/domains/uploads/router.py",
+              "backend/src/domains/projects/__init__.py",
+              "backend/src/domains/projects/models.py",
+              "backend/src/domains/projects/schemas.py",
+              "backend/src/domains/projects/services.py",
+              "backend/src/domains/projects/router.py",
+              "backend/src/domains/costs/__init__.py",
+              "backend/src/domains/costs/models.py",
+              "backend/src/domains/costs/schemas.py",
+              "backend/src/domains/costs/services.py",
+              "backend/src/domains/costs/router.py",
+              "backend/src/ai/__init__.py",
+              "backend/src/ai/providers/__init__.py",
+              "backend/src/ai/graph/__init__.py",
+              "backend/src/ai/graph/nodes/__init__.py",
+              "backend/tests/test_phase1_foundation.py"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "uv sync failed inside sandbox with PyPI 403 Forbidden",
+              "root_cause": "Standard sandbox disables outbound network access for package downloads",
+              "resolution": "Ran uv sync with BypassSandbox=true and kept migrations, pytest, and ruff inside sandbox"
+            },
+            {
+              "error": "Ruff E501 line too long (101 > 100) in backend/src/domains/uploads/services.py:32",
+              "root_cause": "HTTPException call exceeded 100-character limit",
+              "resolution": "Wrapped HTTPException arguments across lines and added asyncio_default_fixture_loop_scope=function in pyproject.toml"
+            }
+          ],
+          "verification": {
+            "command": "uv run alembic upgrade head && uv run pytest && uv run ruff check src tests",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 3,
+          "timestamp": "2026-11-29T17:13:49+05:30",
+          "scope": "render-engine",
+          "type": "feat",
+          "title": "Build Node.js TypeScript HyperFrames render-engine skeleton with SSRF guard and internal route contracts",
+          "details": "Created Express + Zod render-engine server with /health, x-render-secret auth middleware, SSRF guard, and Phase 2 stub endpoints (/internal/capture, /internal/lint, /internal/render, /internal/patch).",
+          "files": {
+            "added": [
+              "render-engine/package.json",
+              "render-engine/tsconfig.json",
+              "render-engine/src/capture/ssrf.ts",
+              "render-engine/src/server.ts",
+              "render-engine/src/templates/website/.gitkeep",
+              "render-engine/src/templates/product/.gitkeep"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "npm install failed inside sandbox with 403 Forbidden on registry.npmjs.org",
+              "root_cause": "Standard sandbox disables outbound network access",
+              "resolution": "Ran npm install with BypassSandbox=true and kept typecheck and build inside sandbox"
+            }
+          ],
+          "verification": {
+            "command": "npm run typecheck && npm run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 4,
+          "timestamp": "2026-11-29T17:17:00+05:30",
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Build Next.js App Router scaffold with feature modules and FramePulse brand tokens",
+          "details": "Created Next.js 15 + Tailwind v4 frontend with brand.config.ts, CSS variable palette, thin App Router pages (/, /create, /projects, /projects/[id]), API/SSE client utilities, and feature module shells.",
+          "files": {
+            "added": [
+              "frontend/package.json",
+              "frontend/next.config.ts",
+              "frontend/tsconfig.json",
+              "frontend/postcss.config.mjs",
+              "frontend/public/.gitkeep",
+              "frontend/src/config/brand.config.ts",
+              "frontend/src/app/globals.css",
+              "frontend/src/app/layout.tsx",
+              "frontend/src/app/(marketing)/layout.tsx",
+              "frontend/src/app/(marketing)/page.tsx",
+              "frontend/src/app/(dashboard)/layout.tsx",
+              "frontend/src/app/(dashboard)/create/page.tsx",
+              "frontend/src/app/(dashboard)/projects/page.tsx",
+              "frontend/src/app/(dashboard)/projects/[id]/page.tsx",
+              "frontend/src/components/ui/Button.tsx",
+              "frontend/src/components/ui/ComposerTabs.tsx",
+              "frontend/src/lib/utils.ts",
+              "frontend/src/lib/api-client.ts",
+              "frontend/src/lib/sse-client.ts",
+              "frontend/src/features/website-video/WebsiteComposer.tsx",
+              "frontend/src/features/product-video/ProductComposer.tsx",
+              "frontend/src/features/production-stage/ProductionStageShell.tsx",
+              "frontend/src/features/video-player/VideoPlayerShell.tsx",
+              "frontend/src/features/showcase/ShowcaseSection.tsx",
+              "frontend/src/features/auth/AuthBadge.tsx"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "npm install failed inside sandbox with 403 Forbidden on registry.npmjs.org",
+              "root_cause": "Standard sandbox disables outbound network access",
+              "resolution": "Ran npm install with BypassSandbox=true"
+            },
+            {
+              "error": "next build failed with EPERM: operation not permitted, mkdir .next\\server\\app\\(dashboard)",
+              "root_cause": "Transient Windows sandbox mkdir permission glitch in Node.js",
+              "resolution": "Retried npm run build once in sandbox; succeeded cleanly"
+            }
+          ],
+          "verification": {
+            "command": "npm run typecheck && npm run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 5,
+          "timestamp": "2026-11-29T17:17:46+05:30",
+          "scope": "fullstack",
+          "type": "test",
+          "title": "Verify live local boot and HTTP health checks for backend, render-engine, and frontend",
+          "details": "Booted each service natively in Windows PowerShell and probed GET /healthz (port 8000), GET /health (port 4100), and GET /, /create, /projects (port 3000).",
+          "files": {
+            "added": [],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "Live PowerShell HTTP probes to 127.0.0.1:8000/healthz, 127.0.0.1:4100/health, and 127.0.0.1:3000/{,create,projects}",
+            "status": "passed"
+          }
+        }
+      ],
+      "session_summary": "Phase 1 foundation complete: initialized FramePulse 3-folder monorepo, Alembic SQLite schema (7 tables), FastAPI domain routes + 5 passing tests, Node.js render-engine skeleton (Chrome detected), Next.js 15 frontend build, and verified live local health checks across all 3 services.",
+      "next_steps": [
+        "Phase 2: Install FFmpeg + Puppeteer + HeyGen HyperFrames packages (@hyperframes/core, @hyperframes/lint, @hyperframes/sdk, @hyperframes/producer) in render-engine/",
+        "Implement /internal/capture (2-pass Puppeteer + SSRF guard + WebGL retry) in render-engine/src/capture/",
+        "Implement /internal/lint, /internal/render, /internal/patch and 10-12 curated Website + Product HTML/GSAP templates",
+        "Verify deterministic 1080p MP4 export locally"
+      ]
+    },
+    {
+      "session_no": 2,
+      "global_session_no": 2,
+      "started_at": "2026-11-29T17:20:05+05:30",
+      "ended_at": "2026-11-29T17:43:00+05:30",
+      "phase": "Phase 1 Complete Verification + Phase 2 - HyperFrames Render & Capture Engine",
+      "goal": "Complete comprehensive Phase 1 verification across backend/render-engine/frontend, then implement HyperFrames capture, lint, patch, render, and 12 curated templates with verified 1080p MP4 export",
+      "step_range": [6, 11],
+      "steps": [
+        {
+          "step_no": 6,
+          "timestamp": "2026-11-29T17:24:47+05:30",
+          "scope": "fullstack",
+          "type": "test",
+          "title": "Run complete Phase 1 verification audit and fix SSE heartbeat generator bug",
+          "details": "Added comprehensive Phase 1 verification suite covering auth lifecycle, URL preview + SSRF, project variable patching, messages, render/download, live SSE replay + pub/sub streaming, and multi-mode/model/stage cost aggregation. Also verified render-engine auth (401), SSRF block (400), stub (501), and all 4 frontend SSR routes.",
+          "files": {
+            "added": [
+              "backend/tests/test_phase1_complete_verification.py"
+            ],
+            "modified": [
+              "backend/src/core/events.py",
+              "backend/src/domains/projects/router.py"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "StopAsyncIteration / RuntimeError in SSE endpoint when testing project_events_sse",
+              "root_cause": "Wrapping async generator sub.__anext__() in asyncio.wait_for(..., timeout=15.0) cancels and terminates the generator on timeout; additionally httpx.ASGITransport waits for infinite streams to finish",
+              "resolution": "Replaced subscribe().__anext__() polling with an asynccontextmanager subscription() yielding an asyncio.Queue so 15s keep-alive timeouts safely cancel queue.get(), and tested SSE over raw ASGI scope/receive/send"
+            },
+            {
+              "error": "Ruff E501 line length in backend/tests/test_phase1_complete_verification.py:208",
+              "root_cause": "Publish dict literal exceeded 100 chars",
+              "resolution": "Formatted dict across multiple lines"
+            }
+          ],
+          "verification": {
+            "command": "uv run alembic current && uv run pytest -q && uv run ruff check src tests",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 7,
+          "timestamp": "2026-11-29T17:27:56+05:30",
+          "scope": "render-engine",
+          "type": "feat",
+          "title": "Install HyperFrames, Puppeteer, FFmpeg, GSAP and build runtime + concurrency semaphores",
+          "details": "Installed @hyperframes/core, @hyperframes/lint, @hyperframes/sdk, @hyperframes/producer, puppeteer-core, @ffmpeg-installer/ffmpeg, @ffprobe-installer/ffprobe, and gsap; inspected .d.ts definitions; built runtime.ts with Chrome/FFmpeg/FFprobe resolution and capture/render Semaphores.",
+          "files": {
+            "added": [
+              "render-engine/src/runtime.ts"
+            ],
+            "modified": [
+              "render-engine/package.json",
+              "render-engine/package-lock.json",
+              "render-engine/src/capture/ssrf.ts"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "npm install failed inside sandbox with 403 Forbidden",
+              "root_cause": "Standard sandbox disables outbound network",
+              "resolution": "Ran npm install with BypassSandbox=true"
+            }
+          ],
+          "verification": {
+            "command": "node binary path check for ffmpeg-installer and ffprobe-installer",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 8,
+          "timestamp": "2026-11-29T17:28:18+05:30",
+          "scope": "render-engine",
+          "type": "feat",
+          "title": "Implement 2-pass Puppeteer website capture with DNS SSRF guard, 90s watchdog, and WebGL fallback",
+          "details": "Created captureWebsite.ts with semaphore guard, DNS+IP SSRF interception, 90s watchdog, orphan Chrome PID force-cleanup, automatic --disable-webgl retry, desktop 1440x900 + scroll + 390x844 mobile screenshots, and DOM brand DNA extraction.",
+          "files": {
+            "added": [
+              "render-engine/src/capture/captureWebsite.ts"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run typecheck && npm run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 9,
+          "timestamp": "2026-11-29T17:30:49+05:30",
+          "scope": "render-engine",
+          "type": "feat",
+          "title": "Implement /internal/lint, /internal/patch, /internal/render, and template routes",
+          "details": "Implemented HyperFrames lint, SDK composition patcher, producer MP4 renderer (JSON + SSE streaming modes), and template listing/materialization endpoints in server.ts.",
+          "files": {
+            "added": [
+              "render-engine/src/hyperframes/lint.ts",
+              "render-engine/src/hyperframes/patch.ts",
+              "render-engine/src/hyperframes/render.ts"
+            ],
+            "modified": [
+              "render-engine/src/server.ts"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run typecheck && npm run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 10,
+          "timestamp": "2026-11-29T17:42:23+05:30",
+          "scope": "render-engine",
+          "type": "feat",
+          "title": "Create 12 curated Website/Product templates and verify 1080p MP4 export, SDK patch, HTTP endpoints, and live capture",
+          "details": "Created 6 website and 6 product GSAP/HyperFrames HTML templates plus templates/index.ts and verify-phase2.ts. Verified all 12 pass @hyperframes/lint, SDK patch + re-lint succeeds, 1920x1080 H.264 MP4 renders cleanly (verified via ffprobe), live 2-pass Puppeteer capture extracts brand DNA from example.com, HTTP endpoints respond 200, and backend/frontend regressions pass.",
+          "files": {
+            "added": [
+              "render-engine/src/templates/index.ts",
+              "render-engine/src/templates/website/browser-device-stage.html",
+              "render-engine/src/templates/website/app-showcase.html",
+              "render-engine/src/templates/website/cursor-zoom.html",
+              "render-engine/src/templates/website/cta-lockup.html",
+              "render-engine/src/templates/website/feature-grid-pulse.html",
+              "render-engine/src/templates/website/social-proof-strip.html",
+              "render-engine/src/templates/product/product-turntable.html",
+              "render-engine/src/templates/product/exploded-stack.html",
+              "render-engine/src/templates/product/orbit-card.html",
+              "render-engine/src/templates/product/glass-hero.html",
+              "render-engine/src/templates/product/spec-ticker.html",
+              "render-engine/src/templates/product/launch-countdown-cta.html",
+              "render-engine/src/verify-phase2.ts"
+            ],
+            "modified": [
+              "render-engine/src/hyperframes/lint.ts",
+              "render-engine/src/runtime.ts"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "@hyperframes/lint lintProject threw 'Explicit lint entry is outside the project directory: index.html'",
+              "root_cause": "lintProject resolves an explicit relative entryFile against process CWD rather than projectDir",
+              "resolution": "Passed path.resolve(bundleDir, entryFile) when entryFile is provided, or undefined for default index.html in lint.ts"
+            },
+            {
+              "error": "Chrome exited with crashpad TransactNamedPipe 0x6D inside Windows sandbox",
+              "root_cause": "Windows sandbox job object blocks Chrome crashpad named-pipe creation",
+              "resolution": "Ran verify-phase2.js with BypassSandbox=true while keeping HTTP endpoint probes and monorepo tests sandboxed"
+            },
+            {
+              "error": "[FFmpeg] spawn .../ffmpeg-not-found-set-HYPERFRAMES_FFMPEG_PATH/ffmpeg ENOENT",
+              "root_cause": "@hyperframes/parsers ffBinaries.js requires HYPERFRAMES_FFMPEG_PATH and HYPERFRAMES_FFPROBE_PATH instead of searching untrusted PATH entries",
+              "resolution": "Exported HYPERFRAMES_FFMPEG_PATH and HYPERFRAMES_FFPROBE_PATH in runtime.ts initializeRuntimeEnvironment()"
+            },
+            {
+              "error": "capture_streaming stalled at framesCompleted: 0 on Windows chrome.exe",
+              "root_cause": "@hyperframes/engine armStaticDedup spawns extra verification tabs that deadlock on Windows full Chrome",
+              "resolution": "Defaulted HF_STATIC_DEDUP=false on win32 in runtime.ts; 90-frame 1080p MP4 render then completed in 12.27s"
+            }
+          ],
+          "verification": {
+            "command": "node dist/verify-phase2.js --with-network && live HTTP /health + /internal/{templates,lint,patch} probe && pytest -q && frontend typecheck",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 11,
+          "timestamp": "2026-11-29T17:43:00+05:30",
+          "scope": "jobs",
+          "type": "docs",
+          "title": "Record Session 2 logs in .jobs/ and update master index",
+          "details": "Appended Session 2 (steps 6-11) to .jobs/logs/2026-11-29.json and updated .jobs/index.json for Phase 3 handoff.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/logs/2026-11-29.json",
+              ".jobs/index.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "PowerShell ConvertFrom-Json validation on .jobs/index.json and .jobs/logs/2026-11-29.json",
+            "status": "passed"
+          }
+        }
+      ],
+      "session_summary": "Phase 1 completely verified (fixed SSE queue subscription bug, 9/9 backend tests + ruff + render-engine auth/SSRF + frontend SSR checks) and Phase 2 HyperFrames Render & Capture Engine built and verified end-to-end (12 curated templates linted, SDK patch verified, 1920x1080 H.264 MP4 exported and ffprobe-checked, 2-pass Puppeteer capture verified).",
+      "next_steps": [
+        "Phase 3: Implement backend/src/ai/providers/catalog.py and registry.py (OpenRouter-first + Vercel AI Gateway REST + Hugging Face)",
+        "Implement backend/src/ai/providers/media.py (fal.ai / HF / Kokoro / ElevenLabs adapters) and decision_router.py (gemini-decision-1 / gpt-6-luna)",
+        "Implement self-healing LangGraph workflow (ingest -> vision -> media -> storyboard -> codegen -> lint_qa) with SSE emission and generation_cost_events logging"
+      ]
+    },
+    {
+      "session_no": 3,
+      "global_session_no": 3,
+      "started_at": "2026-11-29T17:47:01+05:30",
+      "ended_at": "2026-11-29T18:00:00+05:30",
+      "phase": "Phase 3 - AI Orchestration & LangGraph Brain",
+      "goal": "Implement unified LangChain multi-provider registry, multi-provider Decision & Media engines, and self-healing LangGraph cyclic workflow with SSE + cost ledger integration",
+      "step_range": [12, 17],
+      "steps": [
+        {
+          "step_no": 12,
+          "timestamp": "2026-11-29T17:50:48+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Install LangChain, LangGraph, OpenRouter, Gemini & OpenAI SDKs and expand multi-provider config",
+          "details": "Added langchain, langchain-core, langchain-openai, langchain-openrouter, langgraph, google-genai, and openai to pyproject.toml; expanded Settings and .env.example with multi-provider keys, custom base URLs, and JSON route overrides.",
+          "files": {
+            "added": [],
+            "modified": [
+              "backend/pyproject.toml",
+              "backend/uv.lock",
+              "backend/src/core/config.py",
+              ".env.example"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "uv sync failed inside sandbox with PyPI 403 Forbidden",
+              "root_cause": "Standard sandbox disables outbound network",
+              "resolution": "Ran uv sync with BypassSandbox=true"
+            }
+          ],
+          "verification": {
+            "command": "Python import & model_fields check for ChatOpenRouter, ChatOpenAI, StateGraph, google.genai, openai",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 13,
+          "timestamp": "2026-11-29T17:51:35+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Build model catalog, unified LangChain provider registry, and prompt-injection guardrails",
+          "details": "Created catalog.py (Top 10 LLMs, Top 10 Image/Cutout, Top 10 Video Gen, Decision, and Audio/TTS models), registry.py (12 built-in providers using ChatOpenRouter + ChatOpenAI, dynamic register_provider/update_route, AI_PROVIDER_OVERRIDES_JSON, .with_fallbacks() chaining), and guardrails.py.",
+          "files": {
+            "added": [
+              "backend/src/ai/providers/catalog.py",
+              "backend/src/ai/providers/registry.py",
+              "backend/src/ai/guardrails.py"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "uv run pytest -k test_unified_provider_registry_and_custom_routes",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 14,
+          "timestamp": "2026-11-29T17:52:21+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Build multi-provider media registry and multi-provider confidence decision router",
+          "details": "Implemented MediaRegistry across bg_removal, image_gen, video_gen, and tts with failover chains, and DecisionRouter supporting GeminiDecisionProvider (gemini-decision-1), OpenAIDecisionProvider (gpt-6-luna), LangChainDecisionProvider, and HeuristicDecisionProvider with <0.78 confidence escalation.",
+          "files": {
+            "added": [
+              "backend/src/ai/providers/media.py",
+              "backend/src/ai/decision_router.py"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "uv run pytest -k 'test_decision_router or test_media_registry'",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 15,
+          "timestamp": "2026-11-29T17:53:26+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Build self-healing LangGraph cyclic workflow with 6 async nodes and checkpointer",
+          "details": "Implemented VideoProductionState, ingest/vision/media/storyboard/codegen/lint_qa nodes, and StateGraph with conditional lint_qa -> codegen repair loop, 2nd-attempt coder escalation, MemorySaver checkpointing, SSE milestone publishing, and generation_cost_events persistence.",
+          "files": {
+            "added": [
+              "backend/src/ai/graph/state.py",
+              "backend/src/ai/graph/workflow.py",
+              "backend/src/ai/graph/nodes/_common.py",
+              "backend/src/ai/graph/nodes/ingest.py",
+              "backend/src/ai/graph/nodes/vision.py",
+              "backend/src/ai/graph/nodes/media.py",
+              "backend/src/ai/graph/nodes/storyboard.py",
+              "backend/src/ai/graph/nodes/codegen.py",
+              "backend/src/ai/graph/nodes/lint_qa.py"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "uv run pytest -k test_langgraph_self_healing_lint_cycle_and_escalation",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 16,
+          "timestamp": "2026-11-29T17:55:56+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Wire /api/ai/* routes, /projects/generate + /messages + live /patch, and Phase 3 test suite",
+          "details": "Created ai/router.py, mounted in main.py, wired start_project_generation and live render-engine /internal/patch in projects/services.py + router.py, and added 6 Phase 3 tests.",
+          "files": {
+            "added": [
+              "backend/src/ai/router.py",
+              "backend/tests/test_phase3_ai_orchestration.py"
+            ],
+            "modified": [
+              "backend/src/main.py",
+              "backend/src/domains/projects/schemas.py",
+              "backend/src/domains/projects/services.py",
+              "backend/src/domains/projects/router.py",
+              "backend/tests/test_phase1_complete_verification.py"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "test_project_variables_messages_render_and_sse_replay saw stage 'scanning' instead of 'queued'",
+              "root_cause": "POST /messages now triggers background LangGraph generation before SSE test opened /events",
+              "resolution": "Moved SSE initial-replay check before POST /messages and used ?sync=true in test_phase1_complete_verification.py"
+            },
+            {
+              "error": "Ruff E501 line length warnings in codegen.py, storyboard.py, and test_phase3_ai_orchestration.py",
+              "root_cause": "10 lines exceeded 100-char limit",
+              "resolution": "Formatted long literals and expressions across lines; ruff check passed with 0 errors"
+            }
+          ],
+          "verification": {
+            "command": "uv run pytest -v && uv run ruff check src tests",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 17,
+          "timestamp": "2026-11-29T17:59:00+05:30",
+          "scope": "fullstack",
+          "type": "test",
+          "title": "Verify live backend + render-engine integration and monorepo regression checks",
+          "details": "Booted render-engine (4100) and backend (8000) together, ran POST /api/projects -> POST /generate?sync=true -> PATCH /variables -> GET /api/admin/costs, verified bundle HTML + gsap.min.js + live SDK patch on disk, and confirmed 15/15 backend tests + ruff + frontend/render-engine typechecks.",
+          "files": {
+            "added": [],
+            "modified": [
+              "backend/src/ai/graph/nodes/ingest.py",
+              "backend/src/ai/graph/nodes/codegen.py",
+              "backend/src/ai/graph/nodes/lint_qa.py",
+              "backend/src/domains/projects/services.py",
+              "render-engine/src/hyperframes/patch.ts"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Live /internal/patch did not update fallback HTML and render-engine materialize returned 400: Direct IP access is not allowed",
+              "root_cause": "httpx.AsyncClient(trust_env=True) routed loopback 127.0.0.1:4100 through sandbox HTTP_PROXY, and _synthesize_fallback_html lacked data-slot attributes",
+              "resolution": "Set trust_env=False on internal render-engine httpx clients, added data-slot + hf-<key> matching in patch.ts, and fixed CSS typo in _synthesize_fallback_html"
+            }
+          ],
+          "verification": {
+            "command": "Live PowerShell backend+render-engine integration + pytest (15 passed) + ruff + frontend/render-engine typechecks",
+            "status": "passed"
+          }
+        }
+      ],
+      "session_summary": "Phase 3 complete: built unified LangChain multi-provider registry (ChatOpenRouter + ChatOpenAI across 12+ routes), multi-provider DecisionRouter (gemini-decision-1, gpt-6-luna, LangChain structured LLM, heuristic + <0.78 confidence escalation), multi-provider MediaRegistry, and self-healing LangGraph cyclic workflow wired to render-engine and cost ledger.",
+      "next_steps": [
+        "Phase 4: Inspect https://motionflare.ai/ layout via browser subagent and build original-branded FramePulse Landing Page & Dual-Mode Dashboard (Website + Product with Web Worker image compression)",
+        "Implement smooth rAF-coalesced SSE Production Stage visualizer and lazy <hyperframes-player> live preview + Quick Edit drawer",
+        "Verify Phase 4 UI flows end-to-end"
+      ]
+    },
+    {
+      "session_no": 4,
+      "global_session_no": 4,
+      "started_at": "2026-11-29T18:03:18+05:30",
+      "ended_at": "2026-11-29T18:16:30+05:30",
+      "phase": "Phase 4 - Motionflare-Inspired Next.js Frontend & Alive SSE Studio",
+      "goal": "Build Motionflare-inspired original-branded FramePulse Landing Page, Dual-Mode Dashboard with Web Worker compression, rAF-coalesced SSE Production Stage visualizer, lazy <hyperframes-player> preview, and Quick Edit drawer",
+      "step_range": [18, 23],
+      "steps": [
+        {
+          "step_no": 18,
+          "timestamp": "2026-11-29T18:10:08+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Add bundle static preview endpoint and render-engine MP4 export bridge",
+          "details": "Added GET /api/projects/{id}/bundle/{asset_path:path} with path-traversal guard and Cache-Control: no-store, upgraded POST /api/projects/{id}/render to invoke render-engine /internal/render with SSE progress, added latest_render to ProjectOut, and wrote test_phase4_bundle_serving.py.",
+          "files": {
+            "added": [
+              "backend/tests/test_phase4_bundle_serving.py"
+            ],
+            "modified": [
+              "backend/src/domains/projects/schemas.py",
+              "backend/src/domains/projects/services.py",
+              "backend/src/domains/projects/router.py"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "uv run pytest -q && uv run ruff check src tests",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 19,
+          "timestamp": "2026-11-29T18:11:45+05:30",
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Install @hyperframes/player and build dual-theme tokens, API/SSE clients, and UI primitives",
+          "details": "Installed @hyperframes/player, built emerald/indigo dark+light tokens and keyframe animations in globals.css & brand.config.ts, upgraded api-client.ts & rAF-throttled sse-client.ts, and created BrandMark, ThemeToggle, DashboardShell (Ctrl/Cmd+B), VideoSettingsDialog, and ModelSelectorPopover.",
+          "files": {
+            "added": [
+              "frontend/src/components/ui/BrandMark.tsx",
+              "frontend/src/components/ui/ThemeToggle.tsx",
+              "frontend/src/components/ui/DashboardShell.tsx",
+              "frontend/src/components/ui/VideoSettingsDialog.tsx",
+              "frontend/src/components/ui/ModelSelectorPopover.tsx"
+            ],
+            "modified": [
+              "frontend/package.json",
+              "frontend/package-lock.json",
+              "frontend/src/config/brand.config.ts",
+              "frontend/src/app/globals.css",
+              "frontend/src/lib/api-client.ts",
+              "frontend/src/lib/sse-client.ts"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "npm install failed inside sandbox with 403 Forbidden on registry.npmjs.org",
+              "root_cause": "Standard sandbox disables outbound network",
+              "resolution": "Ran npm install with BypassSandbox=true"
+            }
+          ],
+          "verification": {
+            "command": "npm run typecheck",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 20,
+          "timestamp": "2026-11-29T18:12:33+05:30",
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Build Motionflare-inspired original-branded FramePulse Landing Page",
+          "details": "Inspected https://motionflare.ai/ layout via browser subagent and implemented MarketingHeader, LandingHero, mirrored 2-row asymmetric Bento ShowcaseSection (IntersectionObserver single-active preview + modal), EditorialSections (metrics strip, How Every Video Is Made, open FAQ cards), and SiteFooter.",
+          "files": {
+            "added": [
+              "frontend/src/features/showcase/MarketingHeader.tsx",
+              "frontend/src/features/showcase/LandingHero.tsx",
+              "frontend/src/features/showcase/EditorialSections.tsx",
+              "frontend/src/features/showcase/SiteFooter.tsx"
+            ],
+            "modified": [
+              "frontend/src/features/showcase/ShowcaseSection.tsx",
+              "frontend/src/app/(marketing)/layout.tsx",
+              "frontend/src/app/(marketing)/page.tsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 21,
+          "timestamp": "2026-11-29T18:13:41+05:30",
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Build Dual-Mode Dashboard, Web Worker image compressor, Projects gallery, and Costs ledger UI",
+          "details": "Implemented OffscreenCanvas Web Worker image compression (with canvas fallback), WebsiteComposer (debounced /api/url/preview + attach + settings + model selector), ProductComposer (drag-drop up to 8 compressed photos + Auto-Enhance), collapsible Examples strip in ComposerTabs, ProjectsGallery, and CostsDashboard (/costs).",
+          "files": {
+            "added": [
+              "frontend/src/features/product-video/image-compress.worker.ts",
+              "frontend/src/features/product-video/useImageCompressor.ts",
+              "frontend/src/features/showcase/ProjectsGallery.tsx",
+              "frontend/src/features/showcase/CostsDashboard.tsx",
+              "frontend/src/app/(dashboard)/costs/page.tsx"
+            ],
+            "modified": [
+              "frontend/src/features/website-video/WebsiteComposer.tsx",
+              "frontend/src/features/product-video/ProductComposer.tsx",
+              "frontend/src/components/ui/ComposerTabs.tsx",
+              "frontend/src/app/(dashboard)/layout.tsx",
+              "frontend/src/app/(dashboard)/projects/page.tsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 22,
+          "timestamp": "2026-11-29T18:14:23+05:30",
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Build Alive SSE Production Stage, dynamic <hyperframes-player> preview, and Quick Edit drawer",
+          "details": "Created ProductionStageView (8-stage animated visualizer), PlayerErrorBoundary, HyperframesPlayerInner (dynamic ssr:false @hyperframes/player + iframe toggle), QuickEditDrawer (PATCH /variables, POST /messages, POST /render, GET /download), and ProjectStudioClient.",
+          "files": {
+            "added": [
+              "frontend/src/types/hyperframes.d.ts",
+              "frontend/src/features/production-stage/ProductionStageView.tsx",
+              "frontend/src/features/video-player/PlayerErrorBoundary.tsx",
+              "frontend/src/features/video-player/HyperframesPlayerInner.tsx",
+              "frontend/src/features/video-player/QuickEditDrawer.tsx",
+              "frontend/src/features/video-player/ProjectStudioClient.tsx"
+            ],
+            "modified": [
+              "frontend/src/app/(dashboard)/projects/[id]/page.tsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm run typecheck && npm run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 23,
+          "timestamp": "2026-11-29T18:15:38+05:30",
+          "scope": "fullstack",
+          "type": "test",
+          "title": "Verify 3-service Phase 4 fullstack integration, backend test suite, and update .jobs logs",
+          "details": "Booted render-engine (4100), backend (8000), and Next.js frontend (3000) simultaneously; verified HTTP 200 across /, /create, /projects, /costs, /projects/demo, plus end-to-end project generation, bundle index.html + gsap.min.js serving, live PATCH /variables bundle update, and 16/16 backend tests.",
+          "files": {
+            "added": [],
+            "modified": [
+              ".jobs/logs/2026-11-29.json",
+              ".jobs/index.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "Live 3-service PowerShell probe + backend pytest (16 passed) + ruff check + frontend next build",
+            "status": "passed"
+          }
+        }
+      ],
+      "session_summary": "Phase 4 complete: built Motionflare-inspired original-branded FramePulse Landing Page, Dual-Mode Dashboard (Website + Product with Web Worker compression), /projects gallery, /costs ledger, Alive SSE Production Stage visualizer, dynamic <hyperframes-player> preview + Quick Edit drawer, and verified all 3 services live.",
+      "next_steps": [
+        "Phase 5: Test 5 real Website URLs + 5 real Product Image prompts across free_dev, balanced, and flagship profiles",
+        "Confirm zero UI hangs and inspect /api/admin/costs COGS breakdown to finalize pricing benchmarks"
+      ]
+    },
+    {
+      "session_no": 5,
+      "global_session_no": 5,
+      "started_at": "2026-11-29T18:26:18+05:30",
+      "ended_at": "2026-11-29T19:01:00+05:30",
+      "phase": "Phase 5 - Performance Verification & Cost Benchmarking",
+      "goal": "Implement template pack diversity, profile COGS analytics and pricing recommendations, verify 30 live multi-profile runs (5 Websites + 5 Products x 3 profiles) with zero UI/API hangs and real MP4 export, and finalize project documentation.",
+      "step_range": [24, 27],
+      "steps": [
+        {
+          "step_no": 24,
+          "timestamp": "2026-11-29T18:30:47+05:30",
+          "scope": "backend",
+          "type": "feat",
+          "title": "Add template pack diversity router and profile COGS + pricing matrix analytics",
+          "details": "Added _select_template_pack to decision_router.py covering 12 website/product templates, and upgraded costs/schemas.py + costs/services.py with ProfileCostBenchmark, PricingTierRecommendation, total_runs, avg_latency_ms, by_profile, and pricing_recommendations.",
+          "files": {
+            "added": [],
+            "modified": [
+              "backend/src/ai/decision_router.py",
+              "backend/src/domains/costs/schemas.py",
+              "backend/src/domains/costs/services.py"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "Ruff E501 line-length warnings on 2 lines in backend/src/domains/costs/services.py",
+              "root_cause": "Wrapped dictionary/string expressions exceeded 100 chars",
+              "resolution": "Split lines in _build_pricing_recommendations; ruff passed with 0 errors"
+            }
+          ],
+          "verification": {
+            "command": "uv run ruff check src tests scripts",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 25,
+          "timestamp": "2026-11-29T18:31:09+05:30",
+          "scope": "frontend",
+          "type": "feat",
+          "title": "Upgrade /costs dashboard with Profile COGS Benchmark and SaaS Pricing Matrix tables",
+          "details": "Updated AdminCostSummary types in frontend/src/lib/api-client.ts and rendered Profile COGS Benchmark, Recommended SaaS Pricing & Margin Matrix, Completed Runs, and Mode Breakdown sections in CostsDashboard.tsx.",
+          "files": {
+            "added": [],
+            "modified": [
+              "frontend/src/lib/api-client.ts",
+              "frontend/src/features/showcase/CostsDashboard.tsx"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "npm --prefix frontend run typecheck && npm --prefix frontend run build",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 26,
+          "timestamp": "2026-11-29T18:49:15+05:30",
+          "scope": "backend",
+          "type": "test",
+          "title": "Add Phase 5 automated pytest suite covering template diversity, COGS tiers, and concurrency",
+          "details": "Created backend/tests/test_phase5_benchmarks.py and verified all 19 backend pytest tests and ruff lint checks pass.",
+          "files": {
+            "added": [
+              "backend/tests/test_phase5_benchmarks.py"
+            ],
+            "modified": [],
+            "removed": []
+          },
+          "errors_encountered": [],
+          "verification": {
+            "command": "uv run pytest -q && uv run ruff check src tests scripts",
+            "status": "passed"
+          }
+        },
+        {
+          "step_no": 27,
+          "timestamp": "2026-11-29T19:00:30+05:30",
+          "scope": "fullstack",
+          "type": "test",
+          "title": "Execute 30-video live benchmark, MP4 export probe, and finalize docs/.jobs",
+          "details": "Created backend/scripts/run_phase5_benchmark.py and executed 5 real Websites + 5 uploaded Product images across free_dev, balanced, and flagship profiles (30/30 completed & lint passed in 159.6s, 8 templates, 0 probe errors across 114 concurrent checks, live /variables patch verified, 439,825-byte MP4 rendered via Chrome BeginFrame + FFmpeg). Updated README.md and finalized .jobs logs.",
+          "files": {
+            "added": [
+              "backend/scripts/run_phase5_benchmark.py"
+            ],
+            "modified": [
+              "README.md",
+              ".jobs/logs/2026-11-29.json",
+              ".jobs/index.json"
+            ],
+            "removed": []
+          },
+          "errors_encountered": [
+            {
+              "error": "render-engine failed to bind port 4100 under tsx watch during first benchmark attempt, returning /download 404 (All connection attempts failed)",
+              "root_cause": "tsx watch child process stalled before listening on 127.0.0.1:4100",
+              "resolution": "Compiled TypeScript via npm --prefix render-engine run build (tsc) and ran node dist/server.js via npm --prefix render-engine run start; re-ran benchmark cleanly to PASS (30/30 + 439,825-byte MP4)"
+            },
+            {
+              "error": "Ruff SIM105 and E501 warnings in backend/scripts/run_phase5_benchmark.py",
+              "root_cause": "try/except/pass around asyncio.wait_for and one 107-char line",
+              "resolution": "Replaced with contextlib.suppress(TimeoutError) and wrapped client.post arguments"
+            }
+          ],
+          "verification": {
+            "command": "run_phase5_benchmark.py (30/30, 0 errors, MP4 439825B) + next build (7/7) + tsc typechecks + ruff + pytest (19 passed)",
+            "status": "passed"
+          }
+        }
+      ],
+      "session_summary": "Phase 5 complete: verified 30/30 live Website + Product generations across free_dev ($0.0026/video), balanced ($0.013306/video, 98.62% margin at $29/mo), and flagship ($0.34775/video, 82.39% margin at $79/mo) with 0 concurrent probe errors, live @hyperframes/sdk patching, and 439,825-byte Chrome+FFmpeg MP4 export.",
+      "next_steps": [
+        "All 5 local build phases complete and verified — ready for optional Vercel (frontend), Railway (backend + render-engine), and Cloudflare R2 production deployment."
+      ]
+    }
+  ]
+}

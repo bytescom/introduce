@@ -1,0 +1,149 @@
+/* Projects grid */
+
+.rise {
+  animation: rise-in var(--duration-smooth) var(--ease-fluid) both;
+  animation-delay: min(calc(var(--i, 0) * 70ms), 640ms);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.bar {
+  animation: bar-in var(--duration-smooth) var(--ease-fluid) both;
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--lg-border);
+  border-radius: var(--radius-control);
+  background-color: var(--lg-surface);
+  background-image: var(--lg-sheen);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+  transition:
+    transform var(--duration-quick) var(--ease-fluid),
+    box-shadow var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid),
+    background-color var(--duration-quick) var(--ease-fluid);
+}
+
+.card:hover {
+  border-color: var(--lg-border);
+  background-color: var(--lg-surface-strong);
+  background-image: var(--lg-sheen);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+  transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.card[data-selected="true"] {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 24%, transparent);
+}
+
+.card[data-selected="true"] img {
+  filter: brightness(0.75) saturate(1.1);
+}
+
+/* A band of light that keeps crossing the thumbnail of a generating project */
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 28%,
+    color-mix(in srgb, var(--color-status-rendering) 30%, transparent) 50%,
+    transparent 72%
+  );
+  background-size: 240% 100%;
+  animation: sweep 1.9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+.modeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--lg-border);
+  border-radius: var(--radius-control);
+  background: var(--lg-control);
+  box-shadow: var(--lg-specular);
+  color: var(--color-primary);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-quick) var(--ease-fluid),
+    background-color var(--duration-quick) var(--ease-fluid),
+    box-shadow var(--duration-quick) var(--ease-fluid);
+}
+
+.modeCard:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.modeCard[aria-checked="true"] {
+  border-color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 9%, var(--color-stage));
+  box-shadow: 0 0 0 1px var(--color-brand);
+}
+
+.modeCard:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.modeTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.modeLead {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.chip {
+  height: 1.75rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background: var(--lg-control);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition:
+    color var(--duration-quick) var(--ease-fluid),
+    border-color var(--duration-quick) var(--ease-fluid),
+    background-color var(--duration-quick) var(--ease-fluid);
+}
+
+.chip:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  color: var(--color-primary);
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{brandName}} — Launch Countdown CTA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{bgColor}}; color: #ffffff; font-family: system-ui, sans-serif; }
+    .stage { width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at 50% 45%, {{accentColor}}40, {{bgColor}} 70%); }
+    .chip { padding: 12px 28px; border-radius: 999px; background: {{accentColor}}26; border: 1px solid {{accentColor}}; font-size: 22px; font-weight: 700; margin-bottom: 28px; }
+    .headline { font-size: 84px; font-weight: 800; line-height: 1.05; max-width: 1320px; margin-bottom: 24px; }
+    .subhead { font-size: 30px; color: #cbd5e1; max-width: 960px; margin-bottom: 46px; }
+    .cta { padding: 24px 56px; border-radius: 16px; background: {{accentColor}}; font-size: 30px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-start="0" data-duration="{{duration}}" class="stage">
+    <div id="hf-brand" data-hf-id="hf-brand" data-slot="brandName" class="chip">{{brandName}} · LAUNCHING NOW</div>
+    <h1 id="hf-headline" data-hf-id="hf-headline" data-slot="headline" class="headline">{{headline}}</h1>
+    <p id="hf-subhead" data-hf-id="hf-subhead" data-slot="subhead" class="subhead">{{subhead}}</p>
+    <div id="hf-cta" data-hf-id="hf-cta" data-slot="ctaText" class="cta">{{ctaText}}</div>
+  </div>
+  <script src="./gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#hf-brand", { opacity: 0, scale: 0.85, duration: 0.45 }, 0)
+      .from("#hf-headline", { opacity: 0, y: 36, duration: 0.65 }, 0.2)
+      .from("#hf-subhead", { opacity: 0, y: 22, duration: 0.5 }, 0.45)
+      .from("#hf-cta", { opacity: 0, scale: 0.88, duration: 0.5, ease: "back.out(1.7)" }, 0.75);
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

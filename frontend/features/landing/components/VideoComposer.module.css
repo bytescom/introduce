@@ -1,0 +1,171 @@
+.composer {
+  width: min(100%, clamp(30rem, 65vw, 41rem));
+  container-type: inline-size;
+  padding-top: 23px;
+  color: var(--color-primary);
+  font-size: .9rem;
+  --edge: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.switcher, .switcher button, .field, .toolbar, .toolbar button, .model, .settings, .photos {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.switcher, .box {
+  background-color: var(--lg-surface);
+  background-image: var(--lg-sheen);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+}
+.switcher {
+  width: fit-content;
+  position: relative;
+  margin: -24px auto 0;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 99px;
+}
+.switcher button, .toolbar button, .model, .review button {
+  cursor: pointer;
+  border-radius: 99px;
+  justify-content: center;
+  font-weight: 550;
+  transition: background-color .18s, opacity .18s;
+}
+.switcher button {
+  height: 36px;
+  min-width: 108px;
+  color: var(--color-muted);
+}
+.switcher button[aria-pressed="true"], .review button {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.box {
+  border-radius: 24px;
+  background-color: var(--lg-surface-strong);
+  background-image: var(--lg-sheen);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+}
+.box:focus-within { border-color: color-mix(in srgb, var(--color-brand) 60%, var(--color-border)); }
+.field { min-height: 65px; padding: 1rem 1.3rem; gap: .8rem; color: var(--color-muted); }
+.field svg { flex-shrink: 0; }
+.field:has(textarea) svg { align-self: flex-start; margin-top: 2px; }
+.field input, .field textarea {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  outline: none;
+  resize: vertical;
+  color: var(--color-primary);
+}
+.field :is(input, textarea)::placeholder { color: var(--color-primary); opacity: .58; }
+.toolbar, .settings {
+  padding: 10px 12px;
+  border-top: var(--edge);
+}
+.toolbar button, .model {
+  height: 36px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-control);
+  box-shadow: var(--lg-specular);
+  padding: 0 .8rem;
+  gap: .4rem;
+  white-space: nowrap;
+}
+.toolbar .add { width: 36px; padding: 0; }
+.toolbar small { font-size: inherit; color: var(--color-muted); font-weight: 450; }
+.model { position: relative; margin-left: auto; }
+.model select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.model:focus-within { outline: 2px solid var(--color-brand); }
+.toolbar .make {
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: var(--color-brand);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 55%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 24px -10px rgba(244, 109, 59, 0.55);
+  color: #fff;
+  padding: 0 1rem;
+}
+.toolbar button:disabled { opacity: .5; cursor: default; }
+:global(html:not(.dark)) .composer {
+  --edge: 1px solid rgba(15, 23, 42, 0.09);
+}
+:global(html:not(.dark)) .box {
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+}
+:global(html:not(.dark)) .toolbar .make:disabled {
+  background: #ffdbc9;
+  color: #843817;
+  opacity: 1;
+}
+.toolbar button:not(.make):enabled:hover, .model:hover, .toolbar [aria-expanded="true"], .switcher button[aria-pressed="false"]:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+.make:enabled:hover { filter: brightness(1.08); }
+.settings { gap: 1rem; padding: 1rem; }
+.settings label { flex: 1; display: grid; gap: .3rem; font-size: .8rem; }
+.settings select { border: var(--edge); border-radius: 10px; padding: .5rem; background: var(--color-surface); }
+.photos { padding: 0 1rem 1rem; flex-wrap: wrap; }
+.photo { position: relative; cursor: pointer; }
+.photo img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; }
+.photo svg { position: absolute; right: -3px; top: -3px; background: #222; color: #fff; border-radius: 50%; }
+.error { padding: 0 1.25rem .8rem; color: var(--color-brand); }
+.review {
+  width: min(92%, 27rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 22px;
+  color: inherit;
+  background-color: var(--lg-popover);
+  background-image: var(--lg-sheen);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow), var(--lg-specular);
+  overflow-wrap: anywhere;
+}
+.review::backdrop { background: #0008; }
+.review h2 { font-size: 1.4rem; font-weight: 650; }
+.review p { margin: .8rem 0; color: var(--color-muted); }
+.review button { padding: .6rem 1rem; }
+.reviewActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.review .reviewCreate { background: var(--color-brand); color: #fff; }
+
+@media (width <= 64rem) {
+  .composer { padding-top: 20px; font-size: .8125rem; }
+  .switcher { margin-top: -21px; padding: 3px; }
+  .switcher button { min-width: 96px; height: 32px; gap: .35rem; }
+  .box { border-radius: 19px; }
+  .field { min-height: 52px; padding: .65rem 1rem; gap: .55rem; }
+  .field svg { width: 17px; }
+  .field :is(input, textarea)::placeholder { font-size: .9rem; }
+  .toolbar { padding: 8px 10px; gap: .375rem; }
+  .toolbar button, .model { padding: 0 .625rem; gap: .3rem; }
+  .toolbar .make { height: 36px; padding: 0 .8rem; }
+}
+@media (width < 30rem) {
+  .composer { width: min(100%, 87vw); }
+  .field { min-height: 48px; padding-block: .5rem; }
+  .switcher button { min-width: 90px; }
+}
+@container (width < 32rem) {
+  .toolbar span { display: none; }
+  .model { width: 36px; padding: 0; }
+  .toolbar .make { padding: 0 .7rem; }
+}
+@container (width < 21rem) {
+  .toolbar { padding: 7px; gap: 4px; }
+  .toolbar .make svg { display: none; }
+  .toolbar .make { padding: 0 .6rem; }
+  .field { padding-inline: .75rem; }
+  .field :is(input, textarea)::placeholder { font-size: .8125rem; }
+}
+@container (width < 19rem) {
+  .toolbar button[aria-expanded] svg { display: none; }
+}
